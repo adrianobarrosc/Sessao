@@ -196,6 +196,11 @@ h1 { font: 800 clamp(30px, 6vw, 64px)/.95 var(--display); overflow-wrap: anywher
 .syn-bloco h3 span { text-transform: none; letter-spacing: 0; color: var(--accent); }
 .syn-bloco p { margin: 0 0 8px; }
 .syn-bloco.atual { border-left: 3px solid var(--accent); padding-left: 12px; }
+.chip-novo { border-color: color-mix(in srgb, var(--accent) 60%, transparent); font-weight: 700; }
+.chip-novo.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chip-novo.on small { color: inherit; opacity: .85; }
+.card .art { position: relative; }
+.card .novo { position: absolute; top: 8px; right: 8px; z-index: 2; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .pessoas { margin: 18px 0 4px; display: grid; gap: 14px; }
 .pessoas h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .pchips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -584,7 +589,8 @@ const S = {
   genres: [],
   where: '',
   q: '',
-  person: '',        // filtro por diretor, ator ou autor
+  person: '',
+  recent: false,      // só os recém-adicionados        // filtro por diretor, ator ou autor
   open: [],           // pilha de itens abertos no painel
   mcp: null,
 };
@@ -746,9 +752,14 @@ function buildPeople() {
 }
 const hasPerson = (it, name) => peopleOf(it).some(p => fold(p.name) === fold(name));
 
+/* ---------- recém-adicionados (data em que o título apareceu no catálogo) ---------- */
+const RECENT_DAYS = 30;
+const isRecent = it => !!it.addedAt && (Date.now() - Date.parse(it.addedAt)) <= RECENT_DAYS * 864e5;
+
 function filtered() {
   const q = fold(S.q).trim();
   return scope().filter(it =>
+    (!S.recent || isRecent(it)) &&
     (!S.person || hasPerson(it, S.person)) &&
     S.genres.every(g => it.genres.includes(g)) &&
     (!S.where || it.lists.includes(S.where)) &&
@@ -851,8 +862,10 @@ function renderGenres() {
   const selected = S.genres.map(g => [g, map.get(g) || 0]);
   const rest = counts.filter(([g]) => !S.genres.includes(g));
   const chips = [...selected, ...rest];
+  const nNovos = base.filter(it => isRecent(it) && S.genres.every(g => it.genres.includes(g))).length;
+  const novoChip = (nNovos || S.recent) ? `<button class="chip chip-novo ${S.recent ? 'on' : ''}" data-recent aria-pressed="${S.recent}" title="Títulos que entraram no catálogo nos últimos ${RECENT_DAYS} dias">🆕 Recém-adicionados <small>${nNovos}</small></button>` : '';
   $('#genres').innerHTML = chips.length
-    ? `<button class="chip ${S.genres.length ? '' : 'on'}" data-genre="">Qualquer gênero</button>` +
+    ? novoChip + `<button class="chip ${S.genres.length ? '' : 'on'}" data-genre="">Qualquer gênero</button>` +
       chips.map(([g, n]) => `<button class="chip ${S.genres.includes(g) ? 'on' : ''}" data-genre="${esc(g)}" aria-pressed="${S.genres.includes(g)}">${esc(g)} <small>${n}</small></button>`).join('')
     : '<span class="muted">Os gêneros aparecem quando os dados do Notion chegarem.</span>';
   $('#genre-hint').textContent = S.genres.length > 1 ? 'Combinando ' + S.genres.length + ' gêneros: só aparecem títulos que têm todos.' : 'Dica: marque mais de um gênero para combinar.';
@@ -891,6 +904,7 @@ function cardHTML(it, extra = '') {
     <span class="art${coverUrl(it) ? ' has-poster' : ''}"${posterStyle(it)}>
       <span class="kind"><span aria-hidden="true">${m.icon}</span> ${KIND[it.media]}${it.flag ? `<i class="flag f-${esc(it.flag)}" title="Linha destacada no Notion"></i>` : ''}</span>
       <strong class="title">${esc(it.title)}</strong>
+      ${isRecent(it) ? `<span class="novo" title="Entrou no catálogo em ${new Date(it.addedAt).toLocaleDateString('pt-BR')}">Novo</span>` : ''}
     </span>
     ${sub ? `<span class="sub">${esc(sub)}</span>` : ''}
     <span class="where">${esc(it.lists.join(' · '))}</span>
@@ -902,9 +916,9 @@ function cardHTML(it, extra = '') {
 let LIMIT = 60;
 function renderResults() {
   const list = filtered();
-  const sorted = list.slice().sort((a, b) => (b.genres.filter(g => S.genres.includes(g)).length - a.genres.filter(g => S.genres.includes(g)).length) || a.title.localeCompare(b.title, 'pt'));
+  const sorted = list.slice().sort((a, b) => (S.recent ? (Date.parse(b.addedAt) || 0) - (Date.parse(a.addedAt) || 0) : 0) || (b.genres.filter(g => S.genres.includes(g)).length - a.genres.filter(g => S.genres.includes(g)).length) || a.title.localeCompare(b.title, 'pt'));
   const label = S.media === 'all' ? 'opções' : { filmes: 'filmes', streaming: 'séries', leitura: 'leituras', games: 'jogos' }[S.media];
-  $('#count').innerHTML = `<b>${list.length}</b> ${label}${S.person ? ` com <span class="pessoa-alvo">${esc(S.person)}</span> <button class="link" id="person-clear" title="Tirar o filtro de pessoa">✕ limpar</button>` : ''}${S.genres.length ? ' em ' + S.genres.map(esc).join(' + ') : ''}`;
+  $('#count').innerHTML = `<b>${list.length}</b> ${label}${S.recent ? ` recém-adicionad${label === 'opções' || label === 'séries' || label === 'leituras' ? 'as' : 'os'} <span class="muted">(últimos ${RECENT_DAYS} dias)</span>` : ''}${S.person ? ` com <span class="pessoa-alvo">${esc(S.person)}</span> <button class="link" id="person-clear" title="Tirar o filtro de pessoa">✕ limpar</button>` : ''}${S.genres.length ? ' em ' + S.genres.map(esc).join(' + ') : ''}`;
   const pc = $('#person-clear'); if (pc) pc.onclick = () => { S.person = ''; renderAll(); };
   $('#surprise').disabled = !list.length;
   const loading = SOURCES.some(s => (S.status[s.key] || {}).state === 'loading') && !allItems().length;
@@ -914,7 +928,7 @@ function renderResults() {
       `<div class="empty"><p>Nada com essa combinação.</p><button class="btn ghost" id="clear">Limpar filtros</button></div>`;
   $('#more').hidden = sorted.length <= LIMIT;
   $('#more').textContent = `Mostrar mais ${Math.min(60, sorted.length - LIMIT)} de ${sorted.length - LIMIT} restantes`;
-  const clear = $('#clear'); if (clear) clear.onclick = () => { S.genres = []; S.where = ''; S.q = ''; S.person = ''; $('#q').value = ''; savePrefs(); renderAll(); };
+  const clear = $('#clear'); if (clear) clear.onclick = () => { S.genres = []; S.where = ''; S.q = ''; S.person = ''; S.recent = false; $('#q').value = ''; savePrefs(); renderAll(); };
 }
 
 
@@ -1245,6 +1259,7 @@ function bind() {
     savePrefs(); renderAll();
   });
   $('#genres').addEventListener('click', e => {
+    if (e.target.closest('[data-recent]')) { S.recent = !S.recent; LIMIT = 60; renderAll(); return; }
     const b = e.target.closest('[data-genre]'); if (!b) return;
     const g = b.dataset.genre; LIMIT = 60;
     if (!g) S.genres = [];

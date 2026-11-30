@@ -111,6 +111,22 @@ try { await espelharCapasJogos(out.sources.games?.items); } catch (e) { console.
 aplicarTraducoes(out.sources.games?.items);
 aplicarResumosManuaisJogos(out.sources.games?.items);
 aplicarTraducoesSeries(out.sources.streaming?.items);
+// Data em que cada título apareceu pela primeira vez no catálogo (botão "Recém-adicionados").
+// Os títulos da carga inicial (23/11/2026) não ganham data, para não aparecerem todos como novos.
+{
+  const ADIC = 'scripts/adicionados.json';
+  const adic = existsSync(ADIC) ? JSON.parse(readFileSync(ADIC, 'utf8')) : { _base: {}, itens: {} };
+  const agora = new Date().toISOString();
+  for (const [k, s] of Object.entries(out.sources)) {
+    if (!adic._base[k]) adic._base[k] = agora;
+    for (const it of s.items || []) {
+      const key = k + '|' + it.title;
+      if (!adic.itens[key]) adic.itens[key] = agora;
+      if (adic.itens[key] > adic._base[k]) it.addedAt = adic.itens[key]; else delete it.addedAt;
+    }
+  }
+  if (TOKEN) writeFileSync(ADIC, JSON.stringify(adic));
+}
 if (!TOKEN) out.generatedAt = previous.generatedAt || out.generatedAt;
 writeFileSync('data.json', JSON.stringify(out));
 if (TOKEN && failures === SOURCES.length) process.exit(1);
