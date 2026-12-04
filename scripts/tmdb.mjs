@@ -77,7 +77,14 @@ export async function enrichWithTmdb(sources, token, previous = {}) {
       try {
         let hit = prevIds.get(key + '|' + it.title);
         if (hit && (AJUSTES[it.title]?.ano || null) !== (hit.ajusteAno || null)) hit = null; // ajuste novo: procura de novo
+        const fixo = AJUSTES[it.title]?.id; // id do TMDB escolhido à mão
+        if (hit && fixo && hit.id !== fixo) hit = null;
         let id = hit?.id, info = hit;
+        if (!id && fixo) {
+          const det = await get(`/${kind}/${fixo}`, { language: 'pt-BR' });
+          id = fixo;
+          info = { id, type: kind, poster: det.poster_path || null, rating: det.vote_average || null, name: det.title || det.name };
+        }
         if (!id) {
           const r = await find(it, kind);
           if (!r) { miss++; continue; }
