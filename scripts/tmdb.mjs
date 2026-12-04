@@ -44,7 +44,7 @@ export async function enrichWithTmdb(sources, token, previous = {}) {
     if (titles.some(t => wanted.includes(t))) sc += 10;
     else if (titles.some(t => wanted.some(w => w && (t.startsWith(w) || w.startsWith(t))))) sc += 3;
     const d = (r.release_date || r.first_air_date || '').slice(0, 4);
-    if (year && d) { const diff = Math.abs(+d - +year); sc += diff === 0 ? 4 : diff === 1 ? 3 : diff <= 2 ? 1 : -2; }
+    if (year && d) { const diff = Math.abs(+d - +year); sc += diff === 0 ? 4 : diff === 1 ? 3 : diff <= 2 ? 1 : -2 - Math.min(diff, 10) * 0.6; } // ano muito distante = quase certamente outro título
     sc += Math.log10((r.popularity || 0) + 1);
     sc += Math.min(r.vote_count || 0, 2000) / 1000;
     if ((r.vote_count || 0) < 5) sc -= 3;

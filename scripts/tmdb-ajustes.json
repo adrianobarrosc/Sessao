@@ -1,3 +1,6 @@
 {
- "_comentario": "Ajustes para o TMDB achar a versão certa de um título sem mudar o Notion. Chave = título no Notion; ano = ano de lançamento da versão desejada."
+ "_comentario": "Ajustes para o TMDB achar a versão certa de um título sem mudar o Notion. Chave = título no Notion; ano = ano de lançamento da versão desejada.",
+ "Minotaur": {
+  "ano": 2026
+ }
 }
