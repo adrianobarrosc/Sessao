@@ -220,12 +220,14 @@ function traduz(rotulo) {
 }
 
 async function sparql(query) {
-  for (let t = 0; t < 4; t++) {
-    const r = await fetch(ENDPOINT, {
+  for (let t = 0; t < 3; t++) {
+    let r;
+    try { r = await fetch(ENDPOINT, {
+      signal: AbortSignal.timeout(75000),
       method: 'POST',
       headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' },
       body: 'query=' + encodeURIComponent(query),
-    });
+    }); } catch (e) { await sleep(5000); continue; }
     if (r.ok) return (await r.json()).results.bindings;
     if (r.status === 429 || r.status >= 500) { await sleep(5000 * (t + 1)); continue; }
     throw new Error('Wikidata ' + r.status);
@@ -399,16 +401,17 @@ const esc = s => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 const CLASSES_LIVRO = ['Q7725634', 'Q47461344', 'Q571', 'Q8261', 'Q49084', 'Q725377', 'Q1667921', 'Q112075077', 'Q5185279', 'Q35760', 'Q1279564', 'Q14406742', 'Q277759'];
 
 async function consultarLJ(tipo, lote) {
-  const vals = [...new Set(lote.flatMap(x => variantes(x.title).concat(x.original ? variantes(x.original) : [])))].map(t => `"${esc(t)}"`).join(' ');
+  const tit = [...new Set(lote.flatMap(x => variantes(x.title).concat(x.original ? variantes(x.original) : [])))];
+  const vals = tit.flatMap(t => ['en', 'pt', 'pt-br'].map(l => `"${esc(t)}"@${l}`)).join(' ');
   const filtro = tipo === 'games'
     ? '?item wdt:P31 ?cls . VALUES ?cls { wd:Q7889 wd:Q21125433 wd:Q865493 } OPTIONAL { ?item wdt:P577 ?pub }'
-    : `?item wdt:P31 ?cls . VALUES ?cls { ${CLASSES_LIVRO.map(q => 'wd:' + q).join(' ')} } OPTIONAL { ?item wdt:P50 ?autor . ?autor rdfs:label ?autorLabel . FILTER(LANG(?autorLabel) IN ("en","pt","pt-br","es","fr","de","it","ru")) }`;
-  const q = `SELECT DISTINCT ?t ?item ?awardLabel ?date ?pub ?autorLabel WHERE {
-    VALUES ?t { ${vals} } VALUES ?lang { "en" "pt" "pt-br" }
-    BIND(STRLANG(?t, ?lang) AS ?l) ?item rdfs:label ?l .
+    : `?item wdt:P31 ?cls . VALUES ?cls { ${CLASSES_LIVRO.map(q => 'wd:' + q).join(' ')} } OPTIONAL { ?item wdt:P50 ?autor }`;
+  const q = `SELECT DISTINCT ?l ?item ?awardLabel ?date ?pub ?autorLabel WHERE {
+    VALUES ?l { ${vals} }
+    ?item rdfs:label ?l .
     ${filtro}
     ?item p:P166 ?st . ?st ps:P166 ?award . OPTIONAL { ?st pq:P585 ?date }
-    SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "en,pt-br,pt". } }`;
   return sparql(q);
 }
 
@@ -419,9 +422,10 @@ export async function atualizarPremiosLivrosJogos(sources) {
   const ja = new Set(velho ? [] : cache.consultados);
   const itens = velho ? {} : { ...cache.itens };
   const feitos = velho ? [] : [...cache.consultados];
+  const limite = Date.now() + 8 * 60e3; // no máximo 8 minutos por execução; o resto fica para a próxima
   for (const tipo of ['leitura', 'games']) {
     const faltam = (sources[tipo]?.items || []).filter(it => !ja.has(tipo + '|' + it.title));
-    for (let i = 0; i < faltam.length; i += 25) {
+    for (let i = 0; i < faltam.length && Date.now() < limite; i += 25) {
       const lote = faltam.slice(i, i + 25);
       try {
         const linhas = await consultarLJ(tipo, lote);
@@ -429,7 +433,7 @@ export async function atualizarPremiosLivrosJogos(sources) {
           const vs = new Set(variantes(it.title).concat(it.original ? variantes(it.original) : []).map(fold));
           const sobrenomes = (it.creator || '').split(/,| e | & /).map(n => fold(n).split(' ').pop()).filter(x => x && x.length > 2);
           const ano = Number((it.game?.released || '').slice(0, 4)) || null;
-          const cand = linhas.filter(b => vs.has(fold(b.t.value)));
+          const cand = linhas.filter(b => vs.has(fold(b.l.value)));
           // por item da Wikidata, confere autor (livros) ou ano (jogos)
           const porItem = new Map();
           for (const b of cand) { const k = b.item.value; if (!porItem.has(k)) porItem.set(k, []); porItem.get(k).push(b); }
