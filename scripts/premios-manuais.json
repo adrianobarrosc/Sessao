@@ -27,5 +27,40 @@
    "cat": "Jogo do Ano",
    "ano": 2018
   }
+ ],
+ "leitura|Armas, Germes e Aço": [
+  {
+   "premio": "Pulitzer",
+   "cat": "Não Ficção",
+   "ano": 1998
+  }
+ ],
+ "leitura|Maus": [
+  {
+   "premio": "Pulitzer",
+   "cat": "Prêmio Especial",
+   "ano": 1992
+  }
+ ],
+ "leitura|Flores para Algernon": [
+  {
+   "premio": "Prêmio Nebula",
+   "cat": "Melhor Romance",
+   "ano": 1967
+  }
+ ],
+ "leitura|Estação Carandiru": [
+  {
+   "premio": "Prêmio Jabuti",
+   "cat": "Livro do Ano – Não Ficção",
+   "ano": 2000
+  }
+ ],
+ "leitura|A República das Milícias: Dos Esquadrões da Morte à Era Bolsonaro": [
+  {
+   "premio": "Prêmio Jabuti",
+   "cat": "Biografia, Documentário e Reportagem",
+   "ano": 2021
+  }
  ]
 }
