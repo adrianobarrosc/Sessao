@@ -1,3 +1,31 @@
 {
-  "_comentario": "Prêmios conquistados adicionados à mão (livros e jogos que o Wikidata não registra). Chave: leitura|Título ou games|Título. Ex.: \"games|Hollow Knight\": [{\"premio\": \"The Game Awards\", \"cat\": \"Jogo do Ano\", \"ano\": 2017}]"
+ "_comentario": "Prêmios conquistados adicionados à mão (livros e jogos que o Wikidata não registra). Chave: leitura|Título ou games|Título. Ex.: \"games|Hollow Knight\": [{\"premio\": \"The Game Awards\", \"cat\": \"Jogo do Ano\", \"ano\": 2017}]",
+ "games|Dragon Age: Inquisition": [
+  {
+   "premio": "The Game Awards",
+   "cat": "Jogo do Ano",
+   "ano": 2014
+  }
+ ],
+ "games|The Witcher 3: Wild Hunt": [
+  {
+   "premio": "The Game Awards",
+   "cat": "Jogo do Ano",
+   "ano": 2015
+  }
+ ],
+ "games|The Legend of Zelda: Breath of the Wild": [
+  {
+   "premio": "The Game Awards",
+   "cat": "Jogo do Ano",
+   "ano": 2017
+  }
+ ],
+ "games|God of War (2018)": [
+  {
+   "premio": "The Game Awards",
+   "cat": "Jogo do Ano",
+   "ano": 2018
+  }
+ ]
 }

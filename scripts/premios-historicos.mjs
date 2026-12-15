@@ -350,6 +350,9 @@ const PREMIOS_LJ = [
   [/^Nebula Award for Game Writing$/, 'Prêmio Nebula', 'Melhor Roteiro de Jogo'],
 ];
 const CAT_LJ = [
+  ['Annual Work Category ', ''], ['Excellence Award', 'Prêmio de Excelência'], ['Grand Prize', 'Grande Prêmio'], [' Japanese Work Category', ' (obra japonesa)'],
+  ['Best Game or Interactive Work', 'Melhor Jogo ou Obra Interativa'], ['Best Comics-Related Book', 'Melhor Livro sobre Quadrinhos'],
+  ['Best History & Biography', 'Melhor História e Biografia'], ['Best Nonfiction', 'Melhor Não Ficção'], ['Best Science & Technology', 'Melhor Ciência e Tecnologia'],
   ['Best Game Direction', 'Melhor Direção de Jogo'], ['Best Narrative', 'Melhor Narrativa'],
   ['Best Art Direction', 'Melhor Direção de Arte'], ['Best Score and Music', 'Melhor Trilha e Música'], ['Best Score/Music', 'Melhor Trilha e Música'],
   ['Best Audio Design', 'Melhor Design de Áudio'], ['Best Performance', 'Melhor Atuação'], ['Best Independent Game', 'Melhor Jogo Independente'],
