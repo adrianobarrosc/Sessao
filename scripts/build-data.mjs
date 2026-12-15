@@ -127,6 +127,15 @@ aplicarTraducoesSeries(out.sources.streaming?.items);
   }
   if (TOKEN) writeFileSync(ADIC, JSON.stringify(adic));
 }
+// Indicações e prêmios da temporada (seção "Premiações", mantida até o Oscar).
+{
+  const PREM = 'scripts/premiacoes.json';
+  const prem = existsSync(PREM) ? JSON.parse(readFileSync(PREM, 'utf8')).itens || {} : {};
+  for (const [k, s] of Object.entries(out.sources)) for (const it of s.items || []) {
+    const p = prem[k + '|' + it.title];
+    if (p && p.length) it.premios = p; else delete it.premios;
+  }
+}
 if (!TOKEN) out.generatedAt = previous.generatedAt || out.generatedAt;
 writeFileSync('data.json', JSON.stringify(out));
 if (TOKEN && failures === SOURCES.length) process.exit(1);

@@ -1,0 +1,2480 @@
+{
+ "_comentario": "Indicações e prêmios da temporada 2026/27 (até o Oscar). Chave: fonte|título. Atualizado em 2026-12-15.",
+ "itens": {
+  "filmes|La Bola Negra": [
+   {
+    "premio": "Festival de Cannes 2026",
+    "cat": "Melhor Direção",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Prêmio do Público",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Revelação",
+    "pessoa": "Guitarricadelafuente"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Drama"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme em Língua Não Inglesa"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – Filme",
+    "pessoa": "Guitarricadelafuente"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Direção – Filme",
+    "pessoa": "Javier Calvo, Javier Ambrossi"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Roteiro – Filme",
+    "pessoa": "Javier Calvo, Javier Ambrossi, Alberto Conejero"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Trilha Sonora – Filme",
+    "pessoa": "Raül Refree"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Canção Original – Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante",
+    "pessoa": "Guitarricadelafuente"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Javier Calvo, Javier Ambrossi"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Javier Calvo, Javier Ambrossi, Alberto Conejero"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Elenco",
+    "pessoa": "Eva Leira, Yolanda Serrano"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Fotografia",
+    "pessoa": "Gris Jordana"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Montagem",
+    "pessoa": "Alberto Gutiérrez"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Figurino",
+    "pessoa": "Ana López Cobos"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme em Língua Estrangeira"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Canção",
+    "pessoa": "Guitarricadelafuente, Raül Refree"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Trilha Sonora",
+    "pessoa": "Raül Refree"
+   }
+  ],
+  "streaming|The Pitt": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Noah Wyle",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Patrick Ball"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Shawn Hatosy"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Gerran Howell"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Taylor Dearden"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Fiona Dourif"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Katherine LaNasa"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Sepideh Moafi"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série Dramática",
+    "pessoa": "Noah Wyle"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Série Dramática",
+    "pessoa": "Kirsten Pierre-Geyfman & R. Scott Gemmill"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Série Dramática",
+    "pessoa": "Valerie Chu"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Noah Wyle"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Noah Wyle"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Patrick Ball"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Gerran Howell"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Sepideh Moafi"
+   }
+  ],
+  "streaming|DTF St. Louis (2026)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Minissérie ou Antologia",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "David Harbour",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Linda Cardellini",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Minissérie ou Telefilme",
+    "pessoa": "Steven Conrad",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Minissérie ou Telefilme",
+    "pessoa": "Steven Conrad",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Jason Bateman"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Richard Jenkins"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Joy Sunday"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Minissérie, Antologia ou Telefilme"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Jason Bateman"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – TV",
+    "pessoa": "Linda Cardellini"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – TV",
+    "pessoa": "David Harbour"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Minissérie"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Jason Bateman"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "David Harbour"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Linda Cardellini"
+   }
+  ],
+  "filmes|A Grande Estreia": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Principal",
+    "pessoa": "Julianne Moore",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Filme Musical ou Comédia",
+    "pessoa": "Julianne Moore"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – Filme",
+    "pessoa": "Paul Giamatti"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Direção – Filme",
+    "pessoa": "Jesse Eisenberg"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Roteiro – Filme",
+    "pessoa": "Jesse Eisenberg"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Canção Original – Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz",
+    "pessoa": "Julianne Moore"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante",
+    "pessoa": "Paul Giamatti"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Jesse Eisenberg"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Comédia"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Canção",
+    "pessoa": "Jesse Eisenberg"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Roteiro",
+    "pessoa": "Jesse Eisenberg"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Principal",
+    "pessoa": "Julianne Moore"
+   }
+  ],
+  "filmes|Cavalo Selvagem Nove": [
+   {
+    "premio": "Festival de Veneza 2026",
+    "cat": "Copa Volpi – Melhor Ator",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Principal",
+    "pessoa": "John Malkovich",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Martin McDonagh"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme Musical ou Comédia",
+    "pessoa": "John Malkovich"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – Filme",
+    "pessoa": "Sam Rockwell"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Direção – Filme",
+    "pessoa": "Martin McDonagh"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Roteiro – Filme",
+    "pessoa": "Martin McDonagh"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator",
+    "pessoa": "John Malkovich"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante",
+    "pessoa": "Sam Rockwell"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Martin McDonagh"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Martin McDonagh"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Elenco",
+    "pessoa": "Sarah Halley Finn"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Comédia"
+   }
+  ],
+  "streaming|A Diplomata (The Diplomat)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Allison Janney",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Rufus Sewell"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Keri Russell"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Série Dramática",
+    "pessoa": "Peter Ackerman & Debora Cahn"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Keri Russell"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Rufus Sewell"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – TV",
+    "pessoa": "Allison Janney"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Rufus Sewell"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Keri Russell"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Ato Essandoh"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Bradley Whitford"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Allison Janney"
+   }
+  ],
+  "streaming|Treta (Beef)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Minissérie ou Antologia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Oscar Isaac"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Carey Mulligan"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Charles Melton"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Youn Yuh-jung"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Minissérie ou Telefilme",
+    "pessoa": "Jake Schreier"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Minissérie ou Telefilme",
+    "pessoa": "Lee Sung Jin"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Minissérie ou Telefilme",
+    "pessoa": "Lee Sung Jin"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Minissérie, Antologia ou Telefilme"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Carey Mulligan"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Oscar Isaac"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – TV",
+    "pessoa": "Cailee Spaeny"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – TV",
+    "pessoa": "Charles Melton"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Charles Melton"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Cailee Spaeny"
+   }
+  ],
+  "filmes|O Sentido da Vida": [
+   {
+    "premio": "Festival de Cannes 2026",
+    "cat": "Melhor Atriz",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme Internacional"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Direção",
+    "pessoa": "Ryusuke Hamaguchi"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Ryusuke Hamaguchi"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Tao Okamoto"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Drama"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme em Língua Não Inglesa"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Filme de Drama",
+    "pessoa": "Virginie Efira"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – Filme",
+    "pessoa": "Tao Okamoto"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Roteiro – Filme",
+    "pessoa": "Ryusuke Hamaguchi"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante",
+    "pessoa": "Tao Okamoto"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Ryusuke Hamaguchi, Léa Le Dimna"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme em Língua Estrangeira"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme Internacional"
+   }
+  ],
+  "streaming|Hacks": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Jean Smart",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Paul W. Downs"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Hannah Einbinder"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Megan Stalter"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série de Comédia",
+    "pessoa": "Lucia Aniello"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Série de Comédia",
+    "pessoa": "Lucia Aniello, Paul W. Downs & Jen Statsky"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Musical ou Comédia",
+    "pessoa": "Jean Smart"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – TV",
+    "pessoa": "Hannah Einbinder"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Jean Smart"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Hannah Einbinder"
+   }
+  ],
+  "streaming|À Leste do Éden (East of Eden, 2026)": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Minissérie, Antologia ou Telefilme"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Florence Pugh"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Christopher Abbott"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – TV",
+    "pessoa": "Hoon Lee"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Minissérie"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Christopher Abbott"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Florence Pugh"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Mike Faist"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Hoon Lee"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Martha Plimpton"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Nova Série"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Principal em Nova Série",
+    "pessoa": "Florence Pugh"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante em Nova Série",
+    "pessoa": "Hoon Lee"
+   }
+  ],
+  "filmes|Duna: Parte 3": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Trilha Sonora – Filme",
+    "pessoa": "Hans Zimmer"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Denis Villeneuve"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Denis Villeneuve, Brian K. Vaughan"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Fotografia",
+    "pessoa": "Linus Sandgren"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção de Arte",
+    "pessoa": "Patrice Vermette, Shane Vieau"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Montagem",
+    "pessoa": "Joe Walker"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Figurino",
+    "pessoa": "Jacqueline West"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Cabelo e Maquiagem",
+    "pessoa": "Heike Merker, Love Larson, Eva von Bahr"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhores Efeitos Visuais",
+    "pessoa": "Paul Lambert, Mag Sarnowska, Eric Barba, Gerd Nefzer"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhores Dublês",
+    "pessoa": "Lee Morrison, Roger Yuan"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Som",
+    "pessoa": "Sound Team"
+   }
+  ],
+  "filmes|Amor Possível": [
+   {
+    "premio": "Festival de Veneza 2026",
+    "cat": "Leão de Prata – Grande Prêmio do Júri",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme Internacional",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Lee Chang-dong, Oh Jung-mi",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Principal",
+    "pessoa": "Jeon Do-yeon"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Drama"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme em Língua Não Inglesa"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Filme de Drama",
+    "pessoa": "Jeon Do-yeon"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Roteiro – Filme",
+    "pessoa": "Lee Chang-dong, Oh Jung-mi"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz",
+    "pessoa": "Jeon Do-yeon"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme em Língua Estrangeira"
+   }
+  ],
+  "streaming|Margô Está em Apuros (Margo's Got Money Troubles)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Elle Fanning"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Nick Offerman"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Michelle Pfeiffer"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Musical ou Comédia",
+    "pessoa": "Elle Fanning"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – TV",
+    "pessoa": "Michelle Pfeiffer"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Elle Fanning"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Nick Offerman"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Michelle Pfeiffer"
+   }
+  ],
+  "streaming|Uma História de Amor: John F. Kennedy Jr. & Carolyn Bessette (Love Story: John F. Kennedy Jr. & Carolyn Bessette)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Minissérie ou Antologia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Sarah Pidgeon"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Constance Zimmer"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Minissérie, Antologia ou Telefilme"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Sarah Pidgeon"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Minissérie"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Paul Anthony Kelly"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Sarah Pidgeon"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Grace Gummer"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Constance Zimmer"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Revelação em Nova Série",
+    "pessoa": "Sarah Pidgeon"
+   }
+  ],
+  "filmes|Club Kid": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Diretor Revelação",
+    "pessoa": "Jordan Firstman"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Drama"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator/Atriz Jovem",
+    "pessoa": "Reggie Absolom"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Jordan Firstman"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Elenco",
+    "pessoa": "Carmen Cuba"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Comédia"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Revelação",
+    "pessoa": "Reggie Absolom"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Fotografia",
+    "pessoa": "Adam Newport-Berra"
+   }
+  ],
+  "streaming|Fúria (Furious, 2026)": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Emmy Rossum"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Emmy Rossum"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Lola Petticrew"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Nova Série"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Principal em Nova Série",
+    "pessoa": "Emmy Rossum"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante em Nova Série",
+    "pessoa": "Quincy Tyler Bernstine"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante em Nova Série",
+    "pessoa": "Scoot McNairy"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Revelação em Nova Série",
+    "pessoa": "Steve Way"
+   }
+  ],
+  "filmes|Your Mother Your Mother Your Mother": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Revelação",
+    "pessoa": "Adia",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Principal",
+    "pessoa": "Mahershala Ali"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Bassam Tariq"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Principal",
+    "pessoa": "Mahershala Ali"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "John Cho"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Revelação",
+    "pessoa": "Adia"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Fotografia",
+    "pessoa": "Katelin Arizmendi"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Montagem",
+    "pessoa": "Cam McLauchlin"
+   }
+  ],
+  "filmes|Tudo Pode Ser Visto": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Documentário"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Prêmio do Público"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Conquista Cinematográfica e de Bilheteria"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante",
+    "pessoa": "Amanda Seyfried"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Nathan Fielder, Lance Oppenheim"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Montagem",
+    "pessoa": "Adam Locke-Norton"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Trilha Sonora",
+    "pessoa": "Ari Balouzian"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Documentário"
+   }
+  ],
+  "streaming|A Isca (Bait, 2026)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Riz Ahmed"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Minissérie, Antologia ou Telefilme"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Riz Ahmed"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Minissérie"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Riz Ahmed"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Nova Série"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Principal em Nova Série",
+    "pessoa": "Riz Ahmed"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante em Nova Série",
+    "pessoa": "Sheeba Chaddha"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante em Nova Série",
+    "pessoa": "Guz Khan"
+   }
+  ],
+  "streaming|Falando a Real (Shrinking)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Série de Comédia",
+    "pessoa": "Jason Segel"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Harrison Ford"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Michael Urie"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Jessica Williams"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – TV",
+    "pessoa": "Harrison Ford"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série de Comédia",
+    "pessoa": "Jason Segel"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Harrison Ford"
+   }
+  ],
+  "filmes|Josephine: Fragmentos de Um Crime": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Channing Tatum"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Revelação",
+    "pessoa": "Mason Reeves"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator/Atriz Jovem",
+    "pessoa": "Mason Reeves"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Beth de Araújo"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Roteiro",
+    "pessoa": "Beth de Araújo"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Channing Tatum"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Revelação",
+    "pessoa": "Mason Lily Reeves"
+   }
+  ],
+  "filmes|Fjord": [
+   {
+    "premio": "Festival de Cannes 2026",
+    "cat": "Palma de Ouro",
+    "venceu": true
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Drama"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme em Língua Não Inglesa"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Filme de Drama",
+    "pessoa": "Renate Reinsve"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme de Drama",
+    "pessoa": "Sebastian Stan"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator/Atriz Jovem",
+    "pessoa": "Vanessa Ceban"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme em Língua Estrangeira"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme Internacional"
+   }
+  ],
+  "streaming|Slow Horses": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série Dramática",
+    "pessoa": "Saul Metzstein",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Gary Oldman"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Jack Lowden"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Série Dramática",
+    "pessoa": "Will Smith"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Gary Oldman"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – TV",
+    "pessoa": "Jack Lowden"
+   }
+  ],
+  "streaming|Paradise": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Sterling K. Brown"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Julianne Nicholson"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série Dramática",
+    "pessoa": "Hanelle M. Culpepper"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Sterling K. Brown"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Sterling K. Brown"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Shailene Woodley"
+   }
+  ],
+  "filmes|Behemoth!: Uma Vida Composta em Peças": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme de Drama",
+    "pessoa": "Pedro Pascal"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Trilha Sonora – Filme",
+    "pessoa": "The Behemoth! Collective"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Canção Original – Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator/Atriz Jovem",
+    "pessoa": "Alexa Swinton"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Canção",
+    "pessoa": "Lukas Frank"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Trilha Sonora",
+    "pessoa": "Various"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Som",
+    "pessoa": "Sound Team"
+   }
+  ],
+  "streaming|The Gilded Age (A Idade Dourada)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Carrie Coon"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série Dramática",
+    "pessoa": "Salli Richardson Whitfield"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Carrie Coon"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Carrie Coon"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Christine Baranski"
+   }
+  ],
+  "streaming|Abbott Elementary": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Quinta Brunson"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Tyler James Williams"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Janelle James"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série de Comédia",
+    "pessoa": "Randall Einhorn"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Série de Comédia",
+    "pessoa": "Quinta Brunson"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Quinta Brunson"
+   }
+  ],
+  "streaming|Pluribus": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Rhea Seehorn",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Roteiro – Série Dramática",
+    "pessoa": "Vince Gilligan",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Carlos-Manuel Vesga"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Karolina Wydra"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série Dramática",
+    "pessoa": "Vince Gilligan"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante em Nova Série",
+    "pessoa": "Carlos-Manuel Vesga"
+   }
+  ],
+  "filmes|Eu Sou o Rocky": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme Musical ou Comédia",
+    "pessoa": "Anthony Ippolito"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator",
+    "pessoa": "Anthony Ippolito"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Peter Gamble"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Elenco",
+    "pessoa": "Rick Montgomery"
+   }
+  ],
+  "filmes|O Bosque Selvagem": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Animação"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Canção Original – Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Fotografia",
+    "pessoa": "Caleb Deschanel"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção de Arte",
+    "pessoa": "Nelson Lowry, Nick Mariana, Nikki Woolsey"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhores Efeitos Visuais",
+    "pessoa": "Eric Wachtman, Joe Beckley"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Animação"
+   }
+  ],
+  "filmes|A Terra do Meu Pai": [
+   {
+    "premio": "Festival de Cannes 2026",
+    "cat": "Melhor Direção",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme Internacional"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Sandra Hüller"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme em Língua Não Inglesa"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – Filme",
+    "pessoa": "Sandra Hüller"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme em Língua Estrangeira"
+   }
+  ],
+  "filmes|Minotaur": [
+   {
+    "premio": "Festival de Cannes 2026",
+    "cat": "Grande Prêmio do Júri",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Direção",
+    "pessoa": "Andrey Zvyagintsev",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme Internacional"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Simon Lyashenko, Andrey Zvyagintsev"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme em Língua Não Inglesa"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme em Língua Estrangeira"
+   }
+  ],
+  "filmes|Artificial": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Andrew Garfield"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme Musical ou Comédia",
+    "pessoa": "Yura Borisov"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – Filme",
+    "pessoa": "Andrew Garfield"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Trilha Sonora – Filme",
+    "pessoa": "Damon Albarn"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante",
+    "pessoa": "Andrew Garfield"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Simon Rich"
+   }
+  ],
+  "filmes|Tender Loving Care": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme Internacional"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Direção",
+    "pessoa": "Mike Leigh"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Mike Leigh"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Kate O'Flynn"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – Filme",
+    "pessoa": "Kate O'Flynn"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme Internacional"
+   }
+  ],
+  "streaming|O Urso (The Bear)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Ayo Edebiri"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Direção – Série de Comédia",
+    "pessoa": "Christopher Storer"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Musical ou Comédia",
+    "pessoa": "Ayo Edebiri"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Musical ou Comédia",
+    "pessoa": "Jeremy Allen White"
+   }
+  ],
+  "filmes|Toy Story 5": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Animação"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Conquista Cinematográfica e de Bilheteria"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Canção Original – Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Animação"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Canção",
+    "pessoa": "Taylor Swift, Jack Antonoff"
+   }
+  ],
+  "filmes|Godzilla Minus Zero": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Conquista Cinematográfica e de Bilheteria"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhores Efeitos Visuais",
+    "pessoa": "Takayuki Ueki, Eisin Okubo, Takashi Yamazaki, Tatsuji Nojima"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhores Dublês",
+    "pessoa": "Stunt Design Team"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Trilha Sonora",
+    "pessoa": "Naoki Sato"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Som",
+    "pessoa": "Sound Team"
+   }
+  ],
+  "filmes|Primetime": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Ajon Singh"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Skyler Gisondo"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme de Drama",
+    "pessoa": "Robert Pattinson"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Skyler Gisondo"
+   }
+  ],
+  "filmes|Digger": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme Musical ou Comédia",
+    "pessoa": "Tom Cruise"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Direção – Filme",
+    "pessoa": "Alejandro G. Iñárritu"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Fotografia",
+    "pessoa": "Emmanuel Lubezki"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção de Arte",
+    "pessoa": "Dennis Gassner, Richard Johnson, Anna Pinnock"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Cabelo e Maquiagem",
+    "pessoa": "Kazu Hiro, Alessandro Bertolazzi"
+   }
+  ],
+  "streaming|Pela Metade (Half Man, 2026)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Richard Gadd"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Minissérie, Antologia ou Telefilme"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Jamie Bell"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Minissérie"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Richard Gadd"
+   }
+  ],
+  "streaming|The Fall and Rise of Reggie Dinkins (2026)": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série de Comédia",
+    "pessoa": "Tracy Morgan"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Daniel Radcliffe"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Erika Alexander"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante em Nova Série",
+    "pessoa": "Erika Alexander"
+   }
+  ],
+  "filmes|Everytime": [
+   {
+    "premio": "Festival de Cannes 2026",
+    "cat": "Um Certo Olhar – Melhor Filme",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme Internacional"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Direção",
+    "pessoa": "Sandra Wollner"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Original",
+    "pessoa": "Sandra Wollner"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme Internacional"
+   }
+  ],
+  "filmes|Coyote vs. Acme": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Animação"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhores Efeitos Visuais",
+    "pessoa": "Visual Effects Team"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Animação"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Comédia"
+   }
+  ],
+  "filmes|Elsinore": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Principal",
+    "pessoa": "Andrew Scott"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme de Drama",
+    "pessoa": "Andrew Scott"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator",
+    "pessoa": "Andrew Scott"
+   }
+  ],
+  "filmes|Wicker": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Filme Musical ou Comédia",
+    "pessoa": "Olivia Colman"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Figurino",
+    "pessoa": "András Dániel Tóth, Attila Godena-Juhász"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Cabelo e Maquiagem",
+    "pessoa": "Joe Dunckley, Sarah Rubano"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Roteiro",
+    "pessoa": "Alex Huston Fischer, Eleanor Wilson"
+   }
+  ],
+  "filmes|Criaturas Extraordinariamente Brilhantes": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Telefilme",
+    "venceu": true
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Sally Field",
+    "venceu": true
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Telefilme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Sally Field"
+   }
+  ],
+  "filmes|Rose": [
+   {
+    "premio": "Festival de Berlim 2026",
+    "cat": "Urso de Prata – Melhor Atuação",
+    "venceu": true
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Filme de Drama",
+    "pessoa": "Sandra Hüller"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz",
+    "pessoa": "Sandra Hüller"
+   }
+  ],
+  "streaming|O Cavaleiro dos Sete Reinos (A Knight of the Seven Kingdoms)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Dexter Sol Ansell"
+   }
+  ],
+  "streaming|Only Murders in the Building": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Série de Comédia",
+    "pessoa": "Martin Short"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série – Musical ou Comédia"
+   }
+  ],
+  "streaming|Os Testamentos: Das Filhas de Gilead (The Testaments, 2026)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Chase Infiniti"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Chase Infiniti"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Chase Infiniti"
+   }
+  ],
+  "streaming|Ted Lasso": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Série Musical ou Comédia",
+    "pessoa": "Hannah Waddingham"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Musical ou Comédia",
+    "pessoa": "Jason Sudeikis"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série de Comédia",
+    "pessoa": "Jason Sudeikis"
+   }
+  ],
+  "streaming|Cupertino (2026)": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Mike Colter"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série Dramática",
+    "pessoa": "Ella Stiller"
+   }
+  ],
+  "streaming|Ninguém Quer (Nobody Wants This)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série de Comédia"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série de Comédia",
+    "pessoa": "Timothy Simons"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Série de Comédia",
+    "pessoa": "Justine Lupe"
+   }
+  ],
+  "streaming|The Good Daughter (2026)": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Meghann Fahy"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Brendan Gleeson"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante – Minissérie ou Telefilme",
+    "pessoa": "Rose Byrne"
+   }
+  ],
+  "filmes|NAZA": [
+   {
+    "premio": "Festival de Veneza 2026",
+    "cat": "Prêmio Especial do Júri",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Documentário"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Documentário"
+   }
+  ],
+  "filmes|Blue Heron": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme Internacional"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Diretor Revelação",
+    "pessoa": "Sophy Romvari"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Estreia Internacional"
+   }
+  ],
+  "filmes|Ray Gunn": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Animação"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Animação"
+   }
+  ],
+  "streaming|Spider-Noir": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Série – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Musical ou Comédia",
+    "pessoa": "Nicolas Cage"
+   }
+  ],
+  "streaming|Rooster": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Série de Comédia",
+    "pessoa": "Steve Carell"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Musical ou Comédia",
+    "pessoa": "Steve Carell"
+   }
+  ],
+  "streaming|Cabo do Medo (Cape Fear, 2026)": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Amy Adams"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Javier Bardem"
+   }
+  ],
+  "streaming|The Altruists (2026)": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Julia Garner"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Julia Garner"
+   }
+  ],
+  "streaming|Dark Winds": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Dramática"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Kiowa Gordon"
+   }
+  ],
+  "streaming|Nocturne (Noturno, 2026)": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Stephen Graham"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série Dramática",
+    "pessoa": "Zazie Beetz"
+   }
+  ],
+  "filmes|Once Upon a Time in Harlem": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Documentário"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Documentário"
+   }
+  ],
+  "filmes|Tigre de Papel": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Adam Driver"
+   }
+  ],
+  "streaming|Sugar": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Colin Farrell"
+   }
+  ],
+  "streaming|Terra da Máfia (MobLand)": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Tom Hardy"
+   }
+  ],
+  "streaming|Verdade Oculta (The Lowdown)": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Série Musical ou Comédia",
+    "pessoa": "Ethan Hawke"
+   }
+  ],
+  "streaming|Lucky": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Minissérie ou Telefilme",
+    "pessoa": "Anya Taylor-Joy"
+   }
+  ],
+  "streaming|Black Doves": [
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – TV",
+    "pessoa": "Ben Whishaw"
+   }
+  ],
+  "filmes|A Arte de Ser Heumann": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Elenco",
+    "pessoa": "Bernard Telsey, Adam Caldwell"
+   }
+  ],
+  "filmes|As Novas Desventuras de Cliff Booth": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhores Dublês",
+    "pessoa": "Dave Macomber"
+   }
+  ],
+  "filmes|The Sheep Detectives": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Comédia"
+   }
+  ],
+  "filmes|Hit para Dois": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Canção",
+    "pessoa": "Gary Clark, John Carney"
+   }
+  ],
+  "filmes|Tuner": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Som",
+    "pessoa": "Johnnie Burn"
+   }
+  ],
+  "streaming|The Greatest (2026)": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Ator – Série Dramática",
+    "pessoa": "Jaalen Best"
+   }
+  ],
+  "streaming|Elsbeth": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz – Série de Comédia",
+    "pessoa": "Carrie Preston"
+   }
+  ],
+  "streaming|Blade Runner 2099": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Minissérie"
+   }
+  ],
+  "filmes|Mayday": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Telefilme"
+   }
+  ],
+  "streaming|Lupin": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série em Língua Estrangeira"
+   }
+  ],
+  "streaming|Cem Anos de Solidão": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série em Língua Estrangeira"
+   }
+  ],
+  "streaming|X-Men ‘97": [
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Série Animada"
+   }
+  ],
+  "streaming|Sterling Point (Sterling Point, 2026)": [
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Principal em Nova Série",
+    "pessoa": "Amélie Hoeferle"
+   }
+  ],
+  "streaming|Prazer Máximo Garantido (Maximum Pleasure Guaranteed)": [
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Principal em Nova Série",
+    "pessoa": "Tatiana Maslany"
+   }
+  ],
+  "filmes|Razão e Sensibilidade": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Esmé Creed-Miles"
+   }
+  ],
+  "streaming|Seus Amigos e Vizinhos (Your Friends and Neighbors)": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Série Dramática"
+   }
+  ],
+  "streaming|Black Rabbit": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator – Minissérie ou Telefilme",
+    "pessoa": "Jason Bateman"
+   }
+  ],
+  "streaming|The Morning Show": [
+   {
+    "premio": "Emmy 2026",
+    "cat": "Melhor Ator Coadjuvante – Série Dramática",
+    "pessoa": "Billy Crudup"
+   }
+  ]
+ }
+}
