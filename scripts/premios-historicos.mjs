@@ -197,6 +197,8 @@ const CAT = [
   ['Best Supporting Performance', 'Melhor Atuação Coadjuvante'],
   ['Best Male Supporting', 'Melhor Ator Coadjuvante'],
   ['Best Female Supporting', 'Melhor Atriz Coadjuvante'],
+  [' in a Série/Musical-Comedy or Drama', ' em Série'],
+  ['Best drama series', 'Melhor Série Dramática'],
   ['Best ', 'Melhor '],
   ['Outstanding ', 'Melhor '],
 ];
