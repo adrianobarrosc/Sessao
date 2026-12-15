@@ -9,6 +9,7 @@ import { enrichWithTmdb } from './tmdb.mjs';
 import { enrichBooks, enrichGames, enrichGamesRawg, aplicarCapasManuaisJogos, aplicarResumosManuaisJogos } from './visuals.mjs';
 import { espelharCapasJogos } from './espelhar-capas.mjs';
 import { aplicarTraducoes, aplicarTraducoesSeries } from './traducoes.mjs';
+import { atualizarPremiosHistoricos } from './premios-historicos.mjs';
 const TOKEN = process.env.NOTION_TOKEN;
 const TMDB = process.env.TMDB_TOKEN;
 const GBOOKS = process.env.GOOGLE_BOOKS_KEY;
@@ -134,6 +135,15 @@ aplicarTraducoesSeries(out.sources.streaming?.items);
   for (const [k, s] of Object.entries(out.sources)) for (const it of s.items || []) {
     const p = prem[k + '|' + it.title];
     if (p && p.length) it.premios = p; else delete it.premios;
+  }
+}
+// Prêmios já conquistados (histórico via Wikidata). Os da temporada atual (2026 em diante) ficam só em "Premiações".
+{
+  let hist = existsSync('scripts/premios-historicos.json') ? JSON.parse(readFileSync('scripts/premios-historicos.json', 'utf8')) : null;
+  if (TOKEN) { try { hist = await atualizarPremiosHistoricos(out.sources); } catch (e) { console.error('Prêmios históricos: ' + e.message); } }
+  for (const k of ['filmes', 'streaming']) for (const it of out.sources[k]?.items || []) {
+    const L = (hist?.itens?.[it.tmdb?.type + ':' + it.tmdb?.id] || []).filter(e => !e.ano || e.ano < 2026);
+    if (L.length) it.premiosHist = L; else delete it.premiosHist;
   }
 }
 if (!TOKEN) out.generatedAt = previous.generatedAt || out.generatedAt;

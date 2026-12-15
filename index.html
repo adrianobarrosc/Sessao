@@ -212,6 +212,9 @@ h1 { font: 800 clamp(30px, 6vw, 64px)/.95 var(--display); overflow-wrap: anywher
 .premios ul { margin: 4px 0 0; padding-left: 18px; }
 .premios li { margin: 2px 0; font-size: 13.5px; line-height: 1.4; }
 .premios li.venceu { font-weight: 700; }
+.premios .pr-resumo { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
+.premios details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13.5px; margin: 4px 0; }
+.premios.hist h3 { margin-top: 18px; }
 .premios .pr-v { background: #d4a017; color: #1a1300; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 5px; }
 .card .art { position: relative; }
 .card .novo { position: absolute; top: 8px; right: 8px; z-index: 2; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
@@ -773,11 +776,26 @@ const isRecent = it => !!it.addedAt && (Date.now() - Date.parse(it.addedAt)) <= 
 /* ---------- premiações (indicações da temporada, até o Oscar) ---------- */
 const nPremios = it => (it.premios || []).length;
 const nVitorias = it => (it.premios || []).filter(p => p.venceu).length;
+const ORDEM_HIST = ['Oscar', 'Festival de Cannes', 'Festival de Veneza', 'Festival de Berlim', 'Globo de Ouro', 'BAFTA', 'Emmy', 'Emmy Internacional', 'SAG Awards', "Critics' Choice", 'Independent Spirit', 'Gotham Awards', 'César', 'Goya', 'Peabody'];
+function premiosHistHTML(it) {
+  const L = it.premiosHist || [];
+  if (!L.length) return '';
+  const grupos = new Map();
+  for (const p of L) { if (!grupos.has(p.premio)) grupos.set(p.premio, []); grupos.get(p.premio).push(p); }
+  const ord = [...grupos].sort((a, b) => (ORDEM_HIST.indexOf(a[0]) + 99) % 99 - (ORDEM_HIST.indexOf(b[0]) + 99) % 99);
+  const resumo = ord.map(([p, l]) => `${l.length} ${esc(p === 'Festival de Cannes' ? 'em Cannes' : p === 'Festival de Veneza' ? 'em Veneza' : p === 'Festival de Berlim' ? 'em Berlim' : p)}`).join(' · ');
+  const corpo = ord.map(([premio, l]) => `<div class="pr-grupo"><b>${esc(premio)}</b><ul>${l.map(p => `<li>${esc(p.cat)}${p.ano ? ` <span class="muted">(${p.ano})</span>` : ''}${p.pessoa ? ` <span class="muted">— ${esc(p.pessoa)}</span>` : ''}</li>`).join('')}</ul></div>`).join('');
+  return `<section class="premios hist"><h3>🏅 Prêmios conquistados <small>${L.length} ${L.length === 1 ? 'vitória' : 'vitórias'}</small></h3>
+    <p class="pr-resumo">${resumo}</p>
+    ${L.length > 8 ? `<details><summary>Ver todos os prêmios</summary>${corpo}</details>` : corpo}
+    <p class="attr">Prêmios conquistados: dados do Wikidata.</p>
+  </section>`;
+}
 function premiosHTML(it) {
   if (!nPremios(it)) return '';
   const grupos = new Map();
   for (const p of it.premios) { if (!grupos.has(p.premio)) grupos.set(p.premio, []); grupos.get(p.premio).push(p); }
-  return `<section class="premios"><h3>🏆 Premiações <small>${nPremios(it)} ${nPremios(it) === 1 ? 'indicação' : 'indicações'}${nVitorias(it) ? ` · ${nVitorias(it)} ${nVitorias(it) === 1 ? 'vitória' : 'vitórias'}` : ''}</small></h3>
+  return `<section class="premios"><h3>🏆 Premiações 2026/27 <small>${nPremios(it)} ${nPremios(it) === 1 ? 'indicação' : 'indicações'}${nVitorias(it) ? ` · ${nVitorias(it)} ${nVitorias(it) === 1 ? 'vitória' : 'vitórias'}` : ''}</small></h3>
     ${[...grupos].map(([premio, L]) => `<div class="pr-grupo"><b>${esc(premio)}</b><ul>${L.map(p => `<li class="${p.venceu ? 'venceu' : ''}">${p.venceu ? '<span class="pr-v">Venceu</span> ' : ''}${esc(p.cat)}${p.pessoa ? ` <span class="muted">— ${esc(p.pessoa)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}
   </section>`;
 }
@@ -790,7 +808,7 @@ function filtered() {
     (!S.person || hasPerson(it, S.person)) &&
     S.genres.every(g => it.genres.includes(g)) &&
     (!S.where || it.lists.includes(S.where)) &&
-    (!q || fold([it.title, it.original, it.creator, it.genreText, it.synopsis, it.lists.join(' '), peopleOf(it).map(p => p.name).join(' ')].join(' ')).includes(q))
+    (!q || fold([it.title, it.original, it.creator, it.genreText, it.synopsis, it.lists.join(' '), peopleOf(it).map(p => p.name).join(' '), (it.premiosHist || []).map(p => p.premio + ' ' + p.cat).join(' '), (it.premios || []).map(p => p.premio).join(' ')].join(' ')).includes(q))
   );
 }
 
@@ -1030,6 +1048,7 @@ function renderDetail() {
       <div><dt>No Notion</dt><dd>${esc(fresh.lists.join(' · '))}</dd></div>
     </dl>
     ${premiosHTML(fresh)}
+    ${premiosHistHTML(fresh)}
     ${pessoasHTML(fresh)}
     ${watchHTML(fresh)}
     ${fresh.game?.url ? `<p class="attr">Imagem, nota e resumo do jogo: <a href="${esc(fresh.game.url)}" target="_blank" rel="noopener">RAWG ↗</a></p>` : ''}
