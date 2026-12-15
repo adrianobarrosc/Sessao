@@ -344,7 +344,7 @@ const PREMIOS_LJ = [
   [/^Golden Joystick Award(?:s)? for (.+)$/, 'Golden Joystick'],
   [/^Game Developers Choice Award for (.+)$/, 'GDC Awards'],
   [/^Spike Video Game Award for (.+)$/, 'Spike VGA'],
-  [/^Japan Game Awards?/, 'Japan Game Awards', 'Vencedor'],
+  [/^Japan Game Awards?(?:[ :–-]+(.+))?$/, 'Japan Game Awards'],
   [/^Independent Games Festival (?:Award|Grand Prize)(?: for (.+))?$/, 'IGF'],
   [/^Seumas McNally Grand Prize$/, 'IGF', 'Grande Prêmio Seumas McNally'],
   [/^Nebula Award for Game Writing$/, 'Prêmio Nebula', 'Melhor Roteiro de Jogo'],
@@ -376,6 +376,9 @@ const CAT_LJ = [
   ['Superior Achievement in a Novel', 'Melhor Romance'], ['Best Mystery Novel', 'Melhor Romance Policial'], ['Best Fact Crime', 'Melhor True Crime'],
   ['General Nonfiction', 'Não Ficção'], ['General Non-Fiction', 'Não Ficção'], ['Fiction', 'Ficção'], ['Nonfiction', 'Não Ficção'], ['Non-Fiction', 'Não Ficção'],
   ['History', 'História'], ['Biography or Autobiography', 'Biografia'], ['Biography', 'Biografia'], ['Memoir or Autobiography', 'Memórias'], ['Poetry', 'Poesia'],
+  ['Evolving Game', 'Jogo em Evolução'], ['New Intellectual Property', 'Nova Propriedade Intelectual'], ['Game Innovation', 'Inovação em Jogos'],
+  ['British Game', 'Jogo Britânico'], ['Family', 'Família'], ['Sports', 'Esporte'], ['Story', 'História'], ['Award for Excellence', 'Prêmio de Excelência'],
+  ['Grand Award', 'Grande Prêmio'], ['Best Sales Award', 'Prêmio de Vendas'], ['Global Award', 'Prêmio Global'], ['Minister of Economy, Trade and Industry Award', 'Prêmio do Ministro da Economia'],
   ['Young People\'s Literature', 'Literatura Juvenil'], ['Criticism', 'Crítica'], ['Best ', 'Melhor '],
 ];
 function traduzLJ(rotulo) {
@@ -394,7 +397,9 @@ export { traduzLJ };
 
 const fold = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const variantes = t => {
-  const v = new Set([t, t.replace(/[’‘]/g, "'"), t.split(':')[0].trim(), t.replace(/[’‘]/g, "'").split(':')[0].trim(), t.split(' – ')[0].trim(), t.split(' - ')[0].trim()]);
+  const base = t.replace(/[™®©]/g, '').replace(/\s*\((?:\d{4}|Netflix|Amazon|free tiers|Apple Arcade)\)\s*/gi, ' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+  const semEd = base.replace(/[:\s–-]+(?:Definitive|Complete|Game of the Year|GOTY|Deluxe|Champion|Valhalla|Remastered|Classic|Special|Enhanced|Director'?s Cut)(?: Edition)?$/i, '').replace(/\s+(?:Remastered|Classic|Deluxe|CE|HD|DX)$/i, '').trim();
+  const v = new Set([t, base, semEd, base.split(':')[0].trim(), t.split(' – ')[0].trim(), t.split(' - ')[0].trim()]);
   return [...v].filter(x => x && x.length > 1);
 };
 const esc = s => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -415,10 +420,33 @@ async function consultarLJ(tipo, lote) {
   return sparql(q);
 }
 
+const STOP = new Set(['o','a','os','as','de','do','da','dos','das','e','um','uma','the','of','and','an','in','no','na','em']);
+const toks = t => fold(t).split(' ').filter(w => w && !STOP.has(w));
+function parecido(a, b) {
+  const A = new Set(toks(a)), B = new Set(toks(b));
+  if (!A.size || !B.size) return false;
+  let i = 0; for (const w of A) if (B.has(w)) i++;
+  return i / Math.max(A.size, B.size) >= 0.75;
+}
+async function consultarLivrosPorAutor(lote) {
+  const nomes = [...new Set(lote.flatMap(it => (it.creator || '').split(/,| e | & /).map(n => n.trim()).filter(n => n.length > 2)))];
+  if (!nomes.length) return [];
+  const vals = nomes.flatMap(n => ['en', 'pt', 'pt-br'].map(l => `"${esc(n)}"@${l}`)).join(' ');
+  const q = `SELECT DISTINCT ?al ?item ?lab ?tit ?awardLabel ?date WHERE {
+    VALUES ?al { ${vals} }
+    { ?autor rdfs:label ?al } UNION { ?autor skos:altLabel ?al }
+    ?item wdt:P50 ?autor .
+    ?item p:P166 ?st . ?st ps:P166 ?award . OPTIONAL { ?st pq:P585 ?date }
+    OPTIONAL { ?item rdfs:label ?lab . FILTER(LANG(?lab) IN ("pt", "pt-br", "en")) }
+    OPTIONAL { ?item wdt:P1476 ?tit }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
+  return sparql(q);
+}
+
 export async function atualizarPremiosLivrosJogos(sources) {
   const ARQ2 = 'scripts/premios-livros-jogos.json';
   const cache = existsSync(ARQ2) ? JSON.parse(readFileSync(ARQ2, 'utf8')) : { gerado: null, consultados: [], itens: {} };
-  const velho = !cache.gerado || Date.now() - Date.parse(cache.gerado) > 30 * 864e5;
+  const velho = cache.versao !== 2 || !cache.gerado || Date.now() - Date.parse(cache.gerado) > 30 * 864e5;
   const ja = new Set(velho ? [] : cache.consultados);
   const itens = velho ? {} : { ...cache.itens };
   const feitos = velho ? [] : [...cache.consultados];
@@ -429,6 +457,7 @@ export async function atualizarPremiosLivrosJogos(sources) {
       const lote = faltam.slice(i, i + 25);
       try {
         const linhas = await consultarLJ(tipo, lote);
+        const porAutor = tipo === 'leitura' ? await consultarLivrosPorAutor(lote) : [];
         for (const it of lote) {
           const vs = new Set(variantes(it.title).concat(it.original ? variantes(it.original) : []).map(fold));
           const sobrenomes = (it.creator || '').split(/,| e | & /).map(n => fold(n).split(' ').pop()).filter(x => x && x.length > 2);
@@ -455,6 +484,22 @@ export async function atualizarPremiosLivrosJogos(sources) {
               if (!L.some(x => x.rot === e.rot && x.ano === e.ano)) L.push(e);
             }
           }
+          if (tipo === 'leitura') {
+            const meus = new Set((it.creator || '').split(/,| e | & /).map(n => fold(n.trim())));
+            const titulos = variantes(it.title).concat(it.original ? variantes(it.original) : []);
+            const porObra = new Map();
+            for (const b of porAutor) { if (!meus.has(fold(b.al.value))) continue; const k = b.item.value; if (!porObra.has(k)) porObra.set(k, []); porObra.get(k).push(b); }
+            for (const [, bs] of porObra) {
+              const nomes = [...new Set(bs.flatMap(b => [b.lab?.value, b.tit?.value]).filter(Boolean))];
+              if (!nomes.some(n => titulos.some(t => fold(n) === fold(t) || parecido(n, t)))) continue;
+              for (const b of bs) {
+                const rot = b.awardLabel?.value || '';
+                if (!traduzLJ(rot)) continue;
+                const e = { rot }; const a = b.date?.value ? Number(b.date.value.slice(0, 4)) : null; if (a) e.ano = a;
+                if (!L.some(x => x.rot === e.rot && x.ano === e.ano)) L.push(e);
+              }
+            }
+          }
           if (L.length) itens[tipo + '|' + it.title] = L.sort((x, y) => (y.ano || 0) - (x.ano || 0)); else delete itens[tipo + '|' + it.title];
           feitos.push(tipo + '|' + it.title);
         }
@@ -462,7 +507,7 @@ export async function atualizarPremiosLivrosJogos(sources) {
       await sleep(1500);
     }
   }
-  const res = { gerado: velho ? new Date().toISOString() : cache.gerado, consultados: feitos, itens };
+  const res = { versao: 2, gerado: velho ? new Date().toISOString() : cache.gerado, consultados: feitos, itens };
   writeFileSync(ARQ2, JSON.stringify(res));
   return res;
 }

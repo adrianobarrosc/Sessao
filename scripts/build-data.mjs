@@ -147,12 +147,18 @@ aplicarTraducoesSeries(out.sources.streaming?.items);
     if (L.length) it.premiosHist = L; else delete it.premiosHist;
   }
 }
-// Prêmios conquistados por livros e jogos (Wikidata, casando título + autor/ano).
+// Prêmios conquistados por livros e jogos (Wikidata, casando título + autor/ano) + ajustes manuais.
 {
+  const MANUAIS = existsSync('scripts/premios-manuais.json') ? JSON.parse(readFileSync('scripts/premios-manuais.json', 'utf8')) : {};
   let lj = existsSync('scripts/premios-livros-jogos.json') ? JSON.parse(readFileSync('scripts/premios-livros-jogos.json', 'utf8')) : null;
   if (TOKEN) { try { lj = await atualizarPremiosLivrosJogos(out.sources); } catch (e) { console.error('Prêmios livros/jogos: ' + e.message); } }
   for (const k of ['leitura', 'games']) for (const it of out.sources[k]?.items || []) {
-    const L = (lj?.itens?.[k + '|' + it.title] || []).map(e => { const t = traduzLJ(e.rot); if (!t) return null; const o = { premio: t.premio, cat: t.cat }; if (e.ano) o.ano = e.ano; return o; }).filter(Boolean);
+    const L = [];
+    for (const e of (lj?.itens?.[k + '|' + it.title] || []).concat(MANUAIS[k + '|' + it.title] || [])) {
+      const t = e.rot ? traduzLJ(e.rot) : e; if (!t?.premio) continue;
+      const o = { premio: t.premio, cat: t.cat || 'Vencedor' }; if (e.ano) o.ano = e.ano;
+      if (!L.some(x => x.premio === o.premio && x.cat === o.cat && x.ano === o.ano)) L.push(o);
+    }
     if (L.length) it.premiosHist = L; else delete it.premiosHist;
   }
 }
