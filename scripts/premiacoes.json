@@ -103,6 +103,104 @@
     "pessoa": "Raül Refree"
    }
   ],
+  "filmes|O Convite": [
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Filme",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Penélope Cruz",
+    "venceu": true
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Rashida Jones, Will McCormack"
+   },
+   {
+    "premio": "Gotham Awards 2026",
+    "cat": "Prêmio do Público"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Filme – Musical ou Comédia"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz – Filme Musical ou Comédia",
+    "pessoa": "Olivia Wilde"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator – Filme Musical ou Comédia",
+    "pessoa": "Seth Rogen"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Atriz Coadjuvante – Filme",
+    "pessoa": "Penélope Cruz"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Ator Coadjuvante – Filme",
+    "pessoa": "Edward Norton"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Direção – Filme",
+    "pessoa": "Olivia Wilde"
+   },
+   {
+    "premio": "Globo de Ouro 2027",
+    "cat": "Melhor Roteiro – Filme",
+    "pessoa": "Will McCormack, Rashida Jones"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz",
+    "pessoa": "Olivia Wilde"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Atriz Coadjuvante",
+    "pessoa": "Penélope Cruz"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Olivia Wilde"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Roteiro Adaptado",
+    "pessoa": "Will McCormack, Rashida Jones"
+   },
+   {
+    "premio": "Critics' Choice 2027",
+    "cat": "Melhor Comédia"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Filme"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Direção",
+    "pessoa": "Olivia Wilde"
+   },
+   {
+    "premio": "Independent Spirit 2027",
+    "cat": "Melhor Atuação Coadjuvante",
+    "pessoa": "Penélope Cruz"
+   }
+  ],
   "streaming|The Pitt": [
    {
     "premio": "Emmy 2026",
