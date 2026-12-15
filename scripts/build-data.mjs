@@ -9,7 +9,7 @@ import { enrichWithTmdb } from './tmdb.mjs';
 import { enrichBooks, enrichGames, enrichGamesRawg, aplicarCapasManuaisJogos, aplicarResumosManuaisJogos } from './visuals.mjs';
 import { espelharCapasJogos } from './espelhar-capas.mjs';
 import { aplicarTraducoes, aplicarTraducoesSeries } from './traducoes.mjs';
-import { atualizarPremiosHistoricos } from './premios-historicos.mjs';
+import { atualizarPremiosHistoricos, traduz } from './premios-historicos.mjs';
 const TOKEN = process.env.NOTION_TOKEN;
 const TMDB = process.env.TMDB_TOKEN;
 const GBOOKS = process.env.GOOGLE_BOOKS_KEY;
@@ -142,7 +142,8 @@ aplicarTraducoesSeries(out.sources.streaming?.items);
   let hist = existsSync('scripts/premios-historicos.json') ? JSON.parse(readFileSync('scripts/premios-historicos.json', 'utf8')) : null;
   if (TOKEN) { try { hist = await atualizarPremiosHistoricos(out.sources); } catch (e) { console.error('Prêmios históricos: ' + e.message); } }
   for (const k of ['filmes', 'streaming']) for (const it of out.sources[k]?.items || []) {
-    const L = (hist?.itens?.[it.tmdb?.type + ':' + it.tmdb?.id] || []).filter(e => !e.ano || e.ano < 2026);
+    const L = (hist?.itens?.[it.tmdb?.type + ':' + it.tmdb?.id] || []).filter(e => !e.ano || e.ano < 2026)
+      .map(e => { const t = e.rot ? traduz(e.rot) : null; const o = { premio: t?.premio || e.premio, cat: t?.cat || e.cat }; if (e.ano) o.ano = e.ano; if (e.pessoa) o.pessoa = e.pessoa; return o; });
     if (L.length) it.premiosHist = L; else delete it.premiosHist;
   }
 }

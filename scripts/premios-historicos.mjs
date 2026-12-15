@@ -172,6 +172,20 @@ const CAT = [
   ['(One Hour)', '(1 hora)'],
   ['(Half-Hour)', '(meia hora)'],
   [' for a Series', ' em Série'],
+  ['Art Direction', 'Direção de Arte'],
+  [' for a Period Series, Miniseries or a Movie', ' em Série de Época, Minissérie ou Telefilme'],
+  [' for a Miniseries or Movie', ' em Minissérie ou Telefilme'],
+  [' for a Miniseries, Movie, or a Special', ' em Minissérie, Telefilme ou Especial'],
+  [' for a Series, Limited Series, Movie or a Special', ' em Série, Minissérie, Telefilme ou Especial'],
+  [' em Série, Limited Series, Movie or a Special', ' em Série, Minissérie, Telefilme ou Especial'],
+  [' – Series, Miniseries or Television Film', ' em Série, Minissérie ou Telefilme'],
+  [' in a Series/Musical-Comedy or Drama', ' em Série'],
+  [' in a Série/Musical-Comedy or Drama', ' em Série'],
+  ['Limited or Anthology Series or Television Film', 'Minissérie, Antologia ou Telefilme'],
+  [' in a New Scripted Series', ' em Nova Série'],
+  ['Performance by a Stunt Ensemble in a Motion Picture', 'Elenco de Dublês em Filme'],
+  ['Performance by a Stunt Ensemble in a Television Series', 'Elenco de Dublês em Série'],
+  ['Most Exciting New Series', 'Série Nova Mais Empolgante'],
   [' Television Series', ' Série'],
   ['Best Television Series', 'Melhor Série'],
   ['Best Drama Series', 'Melhor Série Dramática'],
@@ -238,13 +252,13 @@ async function consultar(kind, ids) {
   for (const b of linhas) {
     const tr = traduz(b.awardLabel?.value || '');
     if (!tr) continue;
-    const e = { premio: tr.premio, cat: tr.cat };
+    const e = { premio: tr.premio, cat: tr.cat, rot: b.awardLabel.value };
     const ano = b.date?.value ? Number(b.date.value.slice(0, 4)) : null;
     if (ano) e.ano = ano;
     if (b.personLabel?.value && !/^Q\d+$/.test(b.personLabel.value)) e.pessoa = b.personLabel.value;
     const k = kind + ':' + b.tmdb.value;
     const L = (out[k] ||= []);
-    if (!L.some(x => x.premio === e.premio && x.cat === e.cat && x.ano === e.ano && x.pessoa === e.pessoa)) L.push(e);
+    if (!L.some(x => x.rot === e.rot && x.ano === e.ano && x.pessoa === e.pessoa)) L.push(e);
   }
   return out;
 }
@@ -252,7 +266,8 @@ async function consultar(kind, ids) {
 export { traduz };
 export async function atualizarPremiosHistoricos(sources) {
   const cache = existsSync(ARQ) ? JSON.parse(readFileSync(ARQ, 'utf8')) : { gerado: null, consultados: [], itens: {} };
-  const velho = !cache.gerado || Date.now() - Date.parse(cache.gerado) > 30 * 864e5;
+  const semRotulo = Object.values(cache.itens || {}).some(L => L.some(e => !e.rot));
+  const velho = semRotulo || !cache.gerado || Date.now() - Date.parse(cache.gerado) > 30 * 864e5;
   const todos = new Set();
   for (const k of ['filmes', 'streaming']) for (const it of sources[k]?.items || []) {
     const t = it.tmdb; if (t?.id && PROP[t.type]) todos.add(t.type + ':' + t.id);
