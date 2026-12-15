@@ -295,3 +295,170 @@ export async function atualizarPremiosHistoricos(sources) {
   writeFileSync(ARQ, JSON.stringify(res));
   return res;
 }
+
+// ---------------- Livros e jogos ----------------
+// Sem ID externo confiável: casa pelo título (rótulo em pt/pt-br/en) e confere autor (livros) ou ano de lançamento (jogos).
+const PREMIOS_LJ = [
+  [/^Hugo Award for (.+)$/, 'Prêmio Hugo'],
+  [/^Nebula Award for (.+)$/, 'Prêmio Nebula'],
+  [/^Locus Award for (.+)$/, 'Prêmio Locus'],
+  [/^World Fantasy Award(?: for |[ —–-]+)(.+)$/, 'World Fantasy Award'],
+  [/^British Fantasy Award for (.+)$/, 'British Fantasy Award'],
+  [/^Mythopoeic (?:Fantasy )?Award(?: for (.+))?$/, 'Mythopoeic Award'],
+  [/^Bram Stoker Award for (.+)$/, 'Bram Stoker Award'],
+  [/^Arthur C\. Clarke Award$/, 'Arthur C. Clarke Award', 'Melhor Romance de Ficção Científica'],
+  [/^Philip K\. Dick Award$/, 'Philip K. Dick Award', 'Vencedor'],
+  [/^Prometheus Award$/, 'Prometheus Award', 'Vencedor'],
+  [/^Edgar Awards?(?: for (.+))?$/, 'Edgar Award'],
+  [/^Pulitzer Prize for (.+)$/, 'Pulitzer'],
+  [/^(?:Man )?Booker Prize$/, 'Booker Prize', 'Vencedor'],
+  [/^(?:Man Booker |)International Booker Prize$/, 'International Booker Prize', 'Vencedor'],
+  [/^National Book Award for (.+)$/, 'National Book Award'],
+  [/^National Book Critics Circle Award(?: for (.+))?$/, 'National Book Critics Circle'],
+  [/^Women's Prize for (.+)$/, "Women's Prize"],
+  [/^(?:Costa|Whitbread) (?:Book )?Awards?(?: for (.+))?$/, 'Costa Book Awards'],
+  [/^Goodreads Choice Awards?(?: for (.+))?$/, 'Goodreads Choice Awards'],
+  [/^Prix Goncourt$/, 'Prix Goncourt', 'Vencedor'],
+  [/^Prêmio Jabuti|^Jabuti (?:Prize|Award)/, 'Prêmio Jabuti'],
+  [/^Premio Planeta/, 'Prêmio Planeta', 'Vencedor'],
+  [/^Carnegie Medal/, 'Medalha Carnegie', 'Vencedor'],
+  [/^Newbery Medal$/, 'Medalha Newbery', 'Vencedor'],
+  [/^Eisner Award for (.+)$/, 'Eisner Award'],
+  [/^Harvey Award for (.+)$/, 'Harvey Award'],
+  [/^Kirkus Prize(?: for (.+))?$/, 'Kirkus Prize'],
+  [/^Andrew Carnegie Medal for Excellence in (.+)$/, 'Andrew Carnegie Medal'],
+  [/^Orwell Prize(?: for (.+))?$/, 'Orwell Prize'],
+  [/^Baillie Gifford Prize/, 'Baillie Gifford Prize', 'Não Ficção'],
+  [/^Samuel Johnson Prize/, 'Samuel Johnson Prize', 'Não Ficção'],
+  [/^Royal Society (?:Science )?Book Prize|^Royal Society Insight Investment/, 'Royal Society Science Book Prize', 'Vencedor'],
+  [/^Prix Femina/, 'Prix Femina', 'Vencedor'],
+  [/^Ignotus Award/, 'Prêmio Ignotus', 'Vencedor'],
+  [/^Seiun Award/, 'Prêmio Seiun', 'Vencedor'],
+  [/^Gemmell (?:Legend )?Award/, 'Gemmell Award', 'Vencedor'],
+  [/^Dagger Award|^CWA .*Dagger/, 'Dagger (CWA)', 'Vencedor'],
+  [/^The Game Award for (.+)$/, 'The Game Awards'],
+  [/^(?:BAFTA Games Award|British Academy Games Award) for (.+)$/, 'BAFTA Games'],
+  [/^D\.I\.C\.E\. Award for (.+)$/, 'D.I.C.E. Awards'],
+  [/^Golden Joystick Award(?:s)? for (.+)$/, 'Golden Joystick'],
+  [/^Game Developers Choice Award for (.+)$/, 'GDC Awards'],
+  [/^Spike Video Game Award for (.+)$/, 'Spike VGA'],
+  [/^Japan Game Awards?/, 'Japan Game Awards', 'Vencedor'],
+  [/^Independent Games Festival (?:Award|Grand Prize)(?: for (.+))?$/, 'IGF'],
+  [/^Seumas McNally Grand Prize$/, 'IGF', 'Grande Prêmio Seumas McNally'],
+  [/^Nebula Award for Game Writing$/, 'Prêmio Nebula', 'Melhor Roteiro de Jogo'],
+];
+const CAT_LJ = [
+  ['Best Game Direction', 'Melhor Direção de Jogo'], ['Best Narrative', 'Melhor Narrativa'],
+  ['Best Art Direction', 'Melhor Direção de Arte'], ['Best Score and Music', 'Melhor Trilha e Música'], ['Best Score/Music', 'Melhor Trilha e Música'],
+  ['Best Audio Design', 'Melhor Design de Áudio'], ['Best Performance', 'Melhor Atuação'], ['Best Independent Game', 'Melhor Jogo Independente'],
+  ['Best Debut Indie Game', 'Melhor Estreia Independente'], ['Best Action/Adventure Game', 'Melhor Jogo de Ação e Aventura'], ['Best Action Game', 'Melhor Jogo de Ação'],
+  ['Best Role Playing Game', 'Melhor RPG'], ['Best Role-Playing Game', 'Melhor RPG'], ['Best Family Game', 'Melhor Jogo para a Família'],
+  ['Best Sports/Racing Game', 'Melhor Jogo de Esporte/Corrida'], ['Best Fighting Game', 'Melhor Jogo de Luta'], ['Best Strategy Game', 'Melhor Jogo de Estratégia'],
+  ['Best Multiplayer Game', 'Melhor Multijogador'], ['Best Mobile Game', 'Melhor Jogo de Celular'], ['Best Ongoing Game', 'Melhor Jogo Contínuo'],
+  ['Games for Impact', 'Jogos de Impacto'], ['Innovation in Accessibility', 'Inovação em Acessibilidade'], ['Best Sim/Strategy Game', 'Melhor Simulação/Estratégia'],
+  ['Outstanding Achievement in Game Design', 'Excelência em Design de Jogo'], ['Outstanding Achievement in Story', 'Excelência em História'],
+  ['Outstanding Achievement in Art Direction', 'Excelência em Direção de Arte'], ['Outstanding Achievement in Audio Design', 'Excelência em Design de Áudio'],
+  ['Outstanding Achievement in Original Music Composition', 'Excelência em Trilha Original'], ['Outstanding Achievement in Animation', 'Excelência em Animação'],
+  ['Outstanding Achievement in Game Direction', 'Excelência em Direção de Jogo'], ['Outstanding Technical Achievement', 'Excelência Técnica'],
+  ['Outstanding Achievement in Character', 'Excelência em Personagem'], ['Adventure Game of the Year', 'Jogo de Aventura do Ano'],
+  ['Action Game of the Year', 'Jogo de Ação do Ano'], ['Role-Playing Game of the Year', 'RPG do Ano'], ['Family Game of the Year', 'Jogo para a Família do Ano'],
+  ['Ultimate Game of the Year', 'Jogo do Ano'], ['Game of the Year', 'Jogo do Ano'], ['Best Game', 'Melhor Jogo'], ['Artistic Achievement', 'Conquista Artística'], ['Game Design', 'Design de Jogo'], ['Original Property', 'Propriedade Original'],
+  ['Audio Achievement', 'Conquista em Áudio'], ['Music', 'Música'], ['Narrative', 'Narrativa'], ['Debut Game', 'Jogo de Estreia'], ['Technical Achievement', 'Conquista Técnica'],
+  ['Game Beyond Entertainment', 'Jogo Além do Entretenimento'], ['Performer in a Leading Role', 'Atuação Principal'], ['Performer in a Supporting Role', 'Atuação Coadjuvante'],
+  ['Best Visual Design', 'Melhor Design Visual'], ['Best Audio', 'Melhor Áudio'], ['Best Storytelling', 'Melhor Narrativa'], ['Best Indie Game', 'Melhor Jogo Independente'],
+  ['Ultimate Game of the Year', 'Jogo do Ano'], ['Studio of the Year', 'Estúdio do Ano'], ['Best Game Expansion', 'Melhor Expansão'],
+  ['Best Novella', 'Melhor Novela'], ['Best Novelette', 'Melhor Noveleta'], ['Best Novel', 'Melhor Romance'], ['Best Short Story', 'Melhor Conto'],
+  ['Best Graphic Story', 'Melhor História em Quadrinhos'], ['Best Related Work', 'Melhor Obra Relacionada'], ['Best Fantasy Novel', 'Melhor Romance de Fantasia'],
+  ['Best Science Fiction Novel', 'Melhor Romance de Ficção Científica'], ['Best Horror Novel', 'Melhor Romance de Terror'], ['Best First Novel', 'Melhor Romance de Estreia'],
+  ['Best Young Adult Book', 'Melhor Livro Juvenil'], ['Best Nonfiction', 'Melhor Não Ficção'], ['Best Collection', 'Melhor Coletânea'], ['Best Anthology', 'Melhor Antologia'],
+  ['Superior Achievement in a Novel', 'Melhor Romance'], ['Best Mystery Novel', 'Melhor Romance Policial'], ['Best Fact Crime', 'Melhor True Crime'],
+  ['General Nonfiction', 'Não Ficção'], ['General Non-Fiction', 'Não Ficção'], ['Fiction', 'Ficção'], ['Nonfiction', 'Não Ficção'], ['Non-Fiction', 'Não Ficção'],
+  ['History', 'História'], ['Biography or Autobiography', 'Biografia'], ['Biography', 'Biografia'], ['Memoir or Autobiography', 'Memórias'], ['Poetry', 'Poesia'],
+  ['Young People\'s Literature', 'Literatura Juvenil'], ['Criticism', 'Crítica'], ['Best ', 'Melhor '],
+];
+function traduzLJ(rotulo) {
+  for (const [re, premio, fixo] of PREMIOS_LJ) {
+    const m = rotulo.match(re);
+    if (!m) continue;
+    let c = m[1] || '';
+    for (const [a, b] of CAT_LJ) c = c.split(a).join(b);
+    c = c.trim();
+    const cat = fixo ? (c ? `${fixo} – ${c}` : fixo) : (c || 'Vencedor');
+    return { premio, cat: cat.charAt(0).toUpperCase() + cat.slice(1) };
+  }
+  return null;
+}
+export { traduzLJ };
+
+const fold = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const variantes = t => {
+  const v = new Set([t, t.replace(/[’‘]/g, "'"), t.split(':')[0].trim(), t.replace(/[’‘]/g, "'").split(':')[0].trim(), t.split(' – ')[0].trim(), t.split(' - ')[0].trim()]);
+  return [...v].filter(x => x && x.length > 1);
+};
+const esc = s => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+const CLASSES_LIVRO = ['Q7725634', 'Q47461344', 'Q571', 'Q8261', 'Q49084', 'Q725377', 'Q1667921', 'Q112075077', 'Q5185279', 'Q35760', 'Q1279564', 'Q14406742', 'Q277759'];
+
+async function consultarLJ(tipo, lote) {
+  const vals = [...new Set(lote.flatMap(x => variantes(x.title).concat(x.original ? variantes(x.original) : [])))].map(t => `"${esc(t)}"`).join(' ');
+  const filtro = tipo === 'games'
+    ? '?item wdt:P31 ?cls . VALUES ?cls { wd:Q7889 wd:Q21125433 wd:Q865493 } OPTIONAL { ?item wdt:P577 ?pub }'
+    : `?item wdt:P31 ?cls . VALUES ?cls { ${CLASSES_LIVRO.map(q => 'wd:' + q).join(' ')} } OPTIONAL { ?item wdt:P50 ?autor . ?autor rdfs:label ?autorLabel . FILTER(LANG(?autorLabel) IN ("en","pt","pt-br","es","fr","de","it","ru")) }`;
+  const q = `SELECT DISTINCT ?t ?item ?awardLabel ?date ?pub ?autorLabel WHERE {
+    VALUES ?t { ${vals} } VALUES ?lang { "en" "pt" "pt-br" }
+    BIND(STRLANG(?t, ?lang) AS ?l) ?item rdfs:label ?l .
+    ${filtro}
+    ?item p:P166 ?st . ?st ps:P166 ?award . OPTIONAL { ?st pq:P585 ?date }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
+  return sparql(q);
+}
+
+export async function atualizarPremiosLivrosJogos(sources) {
+  const ARQ2 = 'scripts/premios-livros-jogos.json';
+  const cache = existsSync(ARQ2) ? JSON.parse(readFileSync(ARQ2, 'utf8')) : { gerado: null, consultados: [], itens: {} };
+  const velho = !cache.gerado || Date.now() - Date.parse(cache.gerado) > 30 * 864e5;
+  const ja = new Set(velho ? [] : cache.consultados);
+  const itens = velho ? {} : { ...cache.itens };
+  const feitos = velho ? [] : [...cache.consultados];
+  for (const tipo of ['leitura', 'games']) {
+    const faltam = (sources[tipo]?.items || []).filter(it => !ja.has(tipo + '|' + it.title));
+    for (let i = 0; i < faltam.length; i += 25) {
+      const lote = faltam.slice(i, i + 25);
+      try {
+        const linhas = await consultarLJ(tipo, lote);
+        for (const it of lote) {
+          const vs = new Set(variantes(it.title).concat(it.original ? variantes(it.original) : []).map(fold));
+          const sobrenomes = (it.creator || '').split(/,| e | & /).map(n => fold(n).split(' ').pop()).filter(x => x && x.length > 2);
+          const ano = Number((it.game?.released || '').slice(0, 4)) || null;
+          const cand = linhas.filter(b => vs.has(fold(b.t.value)));
+          // por item da Wikidata, confere autor (livros) ou ano (jogos)
+          const porItem = new Map();
+          for (const b of cand) { const k = b.item.value; if (!porItem.has(k)) porItem.set(k, []); porItem.get(k).push(b); }
+          const L = [];
+          for (const [, bs] of porItem) {
+            if (tipo === 'leitura') {
+              const autores = bs.map(b => fold(b.autorLabel?.value)).filter(Boolean);
+              if (!sobrenomes.length || !autores.some(a => sobrenomes.some(s => a.split(' ').includes(s)))) continue;
+            } else {
+              const anos = bs.map(b => Number((b.pub?.value || '').slice(0, 4))).filter(Boolean);
+              if (ano && anos.length && !anos.some(a => Math.abs(a - ano) <= 1)) continue;
+            }
+            for (const b of bs) {
+              const rot = b.awardLabel?.value || '';
+              if (!traduzLJ(rot)) continue;
+              const e = { rot };
+              const a = b.date?.value ? Number(b.date.value.slice(0, 4)) : null;
+              if (a) e.ano = a;
+              if (!L.some(x => x.rot === e.rot && x.ano === e.ano)) L.push(e);
+            }
+          }
+          if (L.length) itens[tipo + '|' + it.title] = L.sort((x, y) => (y.ano || 0) - (x.ano || 0)); else delete itens[tipo + '|' + it.title];
+          feitos.push(tipo + '|' + it.title);
+        }
+      } catch (e) { console.error('Prêmios livros/jogos (Wikidata): ' + e.message); }
+      await sleep(1500);
+    }
+  }
+  const res = { gerado: velho ? new Date().toISOString() : cache.gerado, consultados: feitos, itens };
+  writeFileSync(ARQ2, JSON.stringify(res));
+  return res;
+}
