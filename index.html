@@ -956,12 +956,14 @@ function lancamento(it) {
   if (it.media !== 'filmes') return null;
   const L = it.tmdb?.lanc || {};
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const d = s => s ? new Date(s + 'T12:00:00') : null;
+  const d = s => s ? new Date(s + 'T00:00:00') : null;
   const fmt = x => x.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
   const dias = x => (hoje - x) / 864e5;
   const br = d(L.br), dig = d(L.brDigital), mundo = d(L.mundo);
   const w = it.tmdb?.watch || {};
   const disponivel = ['flatrate', 'free', 'ads', 'rent', 'buy'].some(k => (w[k] || []).length);
+  if (br && +br === +hoje) return { tipo: 'cartaz', curto: '🍿 Estreia hoje', txt: '🍿 Estreia hoje nos cinemas brasileiros!' };
+  if (dig && !br && +dig === +hoje) return { tipo: 'cartaz', curto: '📺 Estreia hoje', txt: '📺 Estreia hoje no streaming no Brasil!' };
   if (br && br > hoje) return { tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear: chega aos cinemas brasileiros em ${fmt(br)}.` };
   if (br && dias(br) <= JANELA_ESTREIA) return { tipo: 'cartaz', curto: '🍿 Nos cinemas', txt: `🍿 Acabou de estrear: está nos cinemas brasileiros desde ${fmt(br)}.` };
   if (br) return null;
