@@ -997,7 +997,10 @@ function chegandoAgora(it) {
     return null;
   }
   if (it.media === 'streaming') {
-    const t = (it.tmdb?.estreias || []).filter(([, a]) => { const x = d(a); return x <= hoje && x >= mesIni; }).pop();
+    // Só conta a estreia da temporada que você vai assistir: a "Temporada atual (informada)" no Notion, ou a 1ª nas demais listas.
+    const inf = (it.fields || []).find(([k]) => /temporada atual/i.test(k))?.[1] || (it.synopsis || '').match(/^\s*(\d+)\s*[ªºa]?\s*temporada/i)?.[1];
+    const alvo = parseInt(inf, 10) || 1;
+    const t = (it.tmdb?.estreias || []).filter(([n, a]) => { const x = d(a); return n === alvo && x <= hoje && x >= mesIni; }).pop();
     if (!t) return null;
     const x = d(t[1]);
     return t[0] === 1
