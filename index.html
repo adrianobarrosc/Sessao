@@ -212,6 +212,12 @@ h1 { font: 800 clamp(30px, 6vw, 64px)/.95 var(--display); overflow-wrap: anywher
 .premios ul { margin: 4px 0 0; padding-left: 18px; }
 .premios li { margin: 2px 0; font-size: 13.5px; line-height: 1.4; }
 .premios li.venceu { font-weight: 700; }
+.lanc { margin: 12px 16px 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.lanc.breve { background: color-mix(in srgb, #3b82f6 14%, transparent); border: 1px solid color-mix(in srgb, #3b82f6 40%, transparent); }
+.lanc.cartaz { background: color-mix(in srgb, #e11d48 13%, transparent); border: 1px solid color-mix(in srgb, #e11d48 40%, transparent); }
+.tag.lanc-tag { font-weight: 700; }
+.tag.lanc-tag.breve { background: color-mix(in srgb, #3b82f6 22%, transparent); border-color: color-mix(in srgb, #3b82f6 55%, transparent); }
+.tag.lanc-tag.cartaz { background: color-mix(in srgb, #e11d48 22%, transparent); border-color: color-mix(in srgb, #e11d48 55%, transparent); }
 .premios .pr-resumo { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
 .premios details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13.5px; margin: 4px 0; }
 .premios.hist h3 { margin-top: 18px; }
@@ -944,6 +950,29 @@ function watchHTML(it) {
     <a class="btn ghost" href="${esc(w.link)}" target="_blank" rel="noopener">Ver no TMDB ↗</a>
     <p class="attr">Onde assistir: dados da JustWatch via TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p></section>`;
 }
+/* ---------- estreias: ainda vai estrear / acabou de estrear (filmes) ---------- */
+const JANELA_ESTREIA = 30; // dias em que um filme conta como "acabou de estrear"
+function lancamento(it) {
+  if (it.media !== 'filmes') return null;
+  const L = it.tmdb?.lanc || {};
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const d = s => s ? new Date(s + 'T12:00:00') : null;
+  const fmt = x => x.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const dias = x => (hoje - x) / 864e5;
+  const br = d(L.br), dig = d(L.brDigital), mundo = d(L.mundo);
+  const w = it.tmdb?.watch || {};
+  const disponivel = ['flatrate', 'free', 'ads', 'rent', 'buy'].some(k => (w[k] || []).length);
+  if (br && br > hoje) return { tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear: chega aos cinemas brasileiros em ${fmt(br)}.` };
+  if (br && dias(br) <= JANELA_ESTREIA) return { tipo: 'cartaz', curto: '🍿 Nos cinemas', txt: `🍿 Acabou de estrear: está nos cinemas brasileiros desde ${fmt(br)}.` };
+  if (br) return null;
+  if (dig && dig > hoje) return { tipo: 'breve', curto: '📺 Em breve', txt: `📺 Ainda vai estrear: chega ao streaming no Brasil em ${fmt(dig)}.` };
+  if (dig && dias(dig) <= JANELA_ESTREIA) return { tipo: 'cartaz', curto: '📺 Estreia recente', txt: `📺 Acabou de estrear no streaming no Brasil, em ${fmt(dig)}.` };
+  if (dig || disponivel) return null;
+  if (mundo && mundo > hoje) return { tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear: lançamento previsto para ${fmt(mundo)}, ainda sem data confirmada nos cinemas brasileiros.` };
+  if (mundo && dias(mundo) <= 180) return { tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear no Brasil: já foi lançado lá fora em ${fmt(mundo)}, mas ainda não tem data nos cinemas brasileiros.` };
+  if (!mundo && Number(it.year) >= hoje.getFullYear()) return { tipo: 'breve', curto: '🎬 Em breve', txt: '🎬 Ainda vai estrear: sem data de lançamento definida.' };
+  return null;
+}
 function cardHTML(it, extra = '') {
   const m = MEDIA[it.media];
   const sub = [it.original, it.creator, it.year].filter(Boolean).join(' · ');
@@ -956,7 +985,7 @@ function cardHTML(it, extra = '') {
     </span>
     ${sub ? `<span class="sub">${esc(sub)}</span>` : ''}
     <span class="where">${esc(it.lists.join(' · '))}</span>
-    <span class="tags">${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
+    <span class="tags">${(l => l ? `<span class="tag lanc-tag ${l.tipo}">${l.curto}</span>` : '')(lancamento(it))}${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
     ${extra}
   </button>`;
 }
@@ -1035,6 +1064,7 @@ function renderDetail() {
       ${fresh.original ? `<p class="orig">${esc(fresh.original)}</p>` : ''}
       <div class="tags">${fresh.genres.map(g => `<button class="tag act" data-genre-pick="${esc(g)}" title="Filtrar por ${esc(g)}">${esc(g)}</button>`).join('')}</div>
     </div>
+    ${(l => l ? `<p class="lanc ${l.tipo}">${esc(l.txt)}</p>` : '')(lancamento(fresh))}
     ${duplo(fresh) || (fresh.synopsis ? `<p class="d-syn">${esc(fresh.synopsis)}</p>`
       : fresh.extSummary ? `<div class="d-syn ext">${fresh.extSummary.text.split('\n').filter(Boolean).slice(0, 6).map(p => `<p>${esc(p)}</p>`).join('')}<p class="attr">Resumo: ${esc(fresh.extSummary.source)}${fresh.extSummary.traduzido ? ' · traduzido para o português' : fresh.extSummary.lang === 'en' ? ' (em inglês)' : ''}</p></div>` : '')}
     <dl class="facts">
@@ -1087,6 +1117,7 @@ function fichaLinhas(it) {
   const pessoas = it.tmdb?.people || {};
   const sinopse = it.synopsis || it.tmdb?.overview || it.extSummary?.text || '';
   if (it.original && it.original !== it.title) add('🌐', 'Título original', it.original);
+  { const l = lancamento(it); if (l) add('📅', 'Estreia', l.txt.replace(/^\S+\s/, '')); }
   if (it.media === 'filmes') {
     add('🎬', 'Direção', it.creator || (pessoas.dir || []).join(', '));
     add('🎭', 'Elenco', (pessoas.cast || []).slice(0, 4).join(', '));

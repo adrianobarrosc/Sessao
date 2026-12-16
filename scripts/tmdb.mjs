@@ -113,6 +113,20 @@ export async function enrichWithTmdb(sources, token, previous = {}) {
             }
           }
         }
+        // Datas de lançamento (filmes): cinema no Brasil, streaming no Brasil e primeira data no mundo.
+        // Filmes antigos só são consultados uma vez; recentes/futuros, a cada atualização.
+        let lanc = hit?.lanc;
+        const anoN = Number(it.year) || 0;
+        if (kind === 'movie' && (lanc === undefined || !anoN || anoN >= new Date().getFullYear() - 1)) {
+          try {
+            const R = (await get(`/movie/${id}/release_dates`)).results || [];
+            const datas = (cc, tipos) => (R.find(r => r.iso_3166_1 === cc)?.release_dates || [])
+              .filter(d => tipos.includes(d.type)).map(d => (d.release_date || '').slice(0, 10)).filter(Boolean).sort();
+            const cinemaMundo = R.flatMap(r => (r.release_dates || []).filter(d => d.type === 2 || d.type === 3)).map(d => (d.release_date || '').slice(0, 10)).filter(Boolean).sort();
+            const todas = R.flatMap(r => (r.release_dates || []).map(d => (d.release_date || '').slice(0, 10))).filter(Boolean).sort();
+            lanc = { br: datas('BR', [3])[0] || datas('BR', [2])[0] || null, brDigital: datas('BR', [4])[0] || null, mundo: cinemaMundo[0] || todas[0] || null };
+          } catch (e) { console.error(`TMDB lançamento: ${it.title}: ${e.message}`); }
+        }
         // Direção/criação e elenco principal (guardado: só busca uma vez por título)
         let people = hit?.people;
         if (!people) {
@@ -133,7 +147,7 @@ export async function enrichWithTmdb(sources, token, previous = {}) {
           } catch (e) { console.error(`TMDB créditos: ${it.title}: ${e.message}`); people = undefined; }
         }
         it.tmdb = {
-          ...sinopse, ...serie, ...(people ? { people } : {}),
+          ...sinopse, ...serie, ...(people ? { people } : {}), ...(lanc !== undefined ? { lanc } : {}),
           ajusteAno: AJUSTES[it.title]?.ano || null,
           v: 2, id, type: kind, poster: info.poster || null, rating: info.rating || null, name: info.name || null,
           watch: br ? { link: br.link, flatrate: mapList(br.flatrate), free: mapList(br.free), ads: mapList(br.ads), rent: mapList(br.rent), buy: mapList(br.buy) } : { link: `https://www.themoviedb.org/${kind}/${id}/watch?locale=BR`, flatrate: [], free: [], ads: [], rent: [], buy: [] },
