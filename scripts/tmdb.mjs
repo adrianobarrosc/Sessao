@@ -98,7 +98,8 @@ export async function enrichWithTmdb(sources, token, previous = {}) {
         if (kind === 'tv') {
           const det = await get(`/tv/${id}`, { language: 'pt-BR' });
           const temporadas = (det.seasons || []).filter(t => t.season_number > 0 && t.episode_count > 0).length || det.number_of_seasons || null;
-          serie = { seasons: temporadas, episodes: det.number_of_episodes || null };
+          serie = { seasons: temporadas, episodes: det.number_of_episodes || null,
+            estreias: (det.seasons || []).filter(t => t.season_number > 0 && t.air_date).map(t => [t.season_number, t.air_date]) };
           if ((it.path || []).some(p => /temporada adiantada/i.test(p))) {
             if (hit?.overview !== undefined) sinopse = hit.overviewOriginal
               ? { overview: hit.overviewOriginal, overviewLang: 'en' }
