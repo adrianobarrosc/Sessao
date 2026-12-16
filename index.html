@@ -219,6 +219,9 @@ h1 { font: 800 clamp(30px, 6vw, 64px)/.95 var(--display); overflow-wrap: anywher
 .chip-cheg { border-color: color-mix(in srgb, #e11d48 60%, transparent); font-weight: 700; }
 .chip-cheg.on { background: #e11d48; color: #fff; border-color: #e11d48; }
 .chip-cheg.on small { color: inherit; opacity: .85; }
+.chip-breve { border-color: color-mix(in srgb, #3b82f6 60%, transparent); font-weight: 700; }
+.chip-breve.on { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+.chip-breve.on small { color: inherit; opacity: .85; }
 .tag.lanc-tag.breve { background: color-mix(in srgb, #3b82f6 22%, transparent); border-color: color-mix(in srgb, #3b82f6 55%, transparent); }
 .tag.lanc-tag.cartaz { background: color-mix(in srgb, #e11d48 22%, transparent); border-color: color-mix(in srgb, #e11d48 55%, transparent); }
 .premios .pr-resumo { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
@@ -815,6 +818,7 @@ function filtered() {
     (!S.recent || isRecent(it)) &&
     (!S.premios || nPremios(it) > 0) &&
     (!S.chegando || !!chegandoAgora(it)) &&
+    (!S.embreve || !!emBreve(it)) &&
     (!S.person || hasPerson(it, S.person)) &&
     S.genres.every(g => it.genres.includes(g)) &&
     (!S.where || it.lists.includes(S.where)) &&
@@ -923,8 +927,10 @@ function renderGenres() {
   const premChip = (nPrem || S.premios) ? `<button class="chip chip-prem ${S.premios ? 'on' : ''}" data-premios aria-pressed="${!!S.premios}" title="Filmes e séries indicados ao Globo de Ouro, Critics' Choice, Emmy, Spirit, Gotham e premiados em Cannes, Veneza e Berlim">🏆 Premiações <small>${nPrem}</small></button>` : '';
   const nCheg = base.filter(it => chegandoAgora(it) && S.genres.every(g => it.genres.includes(g))).length;
   const chegChip = (nCheg || S.chegando) ? `<button class="chip chip-cheg ${S.chegando ? 'on' : ''}" data-chegando aria-pressed="${!!S.chegando}" title="Filmes em cartaz nos cinemas agora e filmes e séries que estrearam (no cinema ou no streaming) neste mês">🎟️ Chegando Agora <small>${nCheg}</small></button>` : '';
+  const nBreve = base.filter(it => emBreve(it) && S.genres.every(g => it.genres.includes(g))).length;
+  const breveChip = (nBreve || S.embreve) ? `<button class="chip chip-breve ${S.embreve ? 'on' : ''}" data-embreve aria-pressed="${!!S.embreve}" title="Filmes que ainda vão estrear (cinema ou streaming) e séries cuja temporada que você vai assistir já tem data de estreia">🗓️ Em Breve <small>${nBreve}</small></button>` : '';
   $('#genres').innerHTML = chips.length
-    ? novoChip + premChip + chegChip + `<button class="chip ${S.genres.length ? '' : 'on'}" data-genre="">Qualquer gênero</button>` +
+    ? novoChip + premChip + chegChip + breveChip + `<button class="chip ${S.genres.length ? '' : 'on'}" data-genre="">Qualquer gênero</button>` +
       chips.map(([g, n]) => `<button class="chip ${S.genres.includes(g) ? 'on' : ''}" data-genre="${esc(g)}" aria-pressed="${S.genres.includes(g)}">${esc(g)} <small>${n}</small></button>`).join('')
     : '<span class="muted">Os gêneros aparecem quando os dados do Notion chegarem.</span>';
   $('#genre-hint').textContent = S.genres.length > 1 ? 'Combinando ' + S.genres.length + ' gêneros: só aparecem títulos que têm todos.' : 'Dica: marque mais de um gênero para combinar.';
@@ -970,18 +976,36 @@ function lancamento(it) {
   const disponivel = ['flatrate', 'free', 'ads', 'rent', 'buy'].some(k => (w[k] || []).length);
   if (br && +br === +hoje) return { tipo: 'cartaz', curto: '🍿 Estreia hoje', txt: '🍿 Estreia hoje nos cinemas brasileiros!' };
   if (dig && !br && +dig === +hoje) return { tipo: 'cartaz', curto: '📺 Estreia hoje', txt: '📺 Estreia hoje no streaming no Brasil!' };
-  if (br && br > hoje) return { tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear: chega aos cinemas brasileiros em ${fmt(br)}.` };
+  if (br && br > hoje) return { quando: br, tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear: chega aos cinemas brasileiros em ${fmt(br)}.` };
   if (br && dias(br) <= JANELA_ESTREIA) return { tipo: 'cartaz', curto: '🍿 Nos cinemas', txt: `🍿 Acabou de estrear: está nos cinemas brasileiros desde ${fmt(br)}.` };
   if (br) return null;
-  if (dig && dig > hoje) return { tipo: 'breve', curto: '📺 Em breve', txt: `📺 Ainda vai estrear: chega ao streaming no Brasil em ${fmt(dig)}.` };
+  if (dig && dig > hoje) return { quando: dig, tipo: 'breve', curto: '📺 Em breve', txt: `📺 Ainda vai estrear: chega ao streaming no Brasil em ${fmt(dig)}.` };
   if (dig && dias(dig) <= JANELA_ESTREIA) return { tipo: 'cartaz', curto: '📺 Estreia recente', txt: `📺 Acabou de estrear no streaming no Brasil, em ${fmt(dig)}.` };
   if (dig || disponivel) return null;
-  if (mundo && mundo > hoje) return { tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear: lançamento previsto para ${fmt(mundo)}, ainda sem data confirmada nos cinemas brasileiros.` };
+  if (mundo && mundo > hoje) return { quando: mundo, tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear: lançamento previsto para ${fmt(mundo)}, ainda sem data confirmada nos cinemas brasileiros.` };
   if (mundo && dias(mundo) <= 180) return { tipo: 'breve', curto: '🎬 Em breve', txt: `🎬 Ainda vai estrear no Brasil: já foi lançado lá fora em ${fmt(mundo)}, mas ainda não tem data nos cinemas brasileiros.` };
   if (!mundo && Number(it.year) >= hoje.getFullYear()) return { tipo: 'breve', curto: '🎬 Em breve', txt: '🎬 Ainda vai estrear: sem data de lançamento definida.' };
   return null;
 }
 /* ---------- Chegando Agora: nos cinemas agora ou estreou (cinema/streaming) no mês corrente ---------- */
+function temporadaAlvo(it) {
+  const inf = (it.fields || []).find(([k]) => /temporada atual/i.test(k))?.[1] || (it.synopsis || '').match(/^\s*(\d+)\s*[ªºa]?\s*temporada/i)?.[1];
+  return parseInt(inf, 10) || 1;
+}
+/* ---------- Em Breve: filmes que ainda vão estrear e a temporada que você vai assistir, se já tem data futura ---------- */
+function emBreve(it) {
+  if (it.media === 'filmes') { const l = lancamento(it); return l && l.tipo === 'breve' ? l : null; }
+  if (it.media !== 'streaming') return null;
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const alvo = temporadaAlvo(it);
+  const t = (it.tmdb?.estreias || []).find(([n, a]) => n === alvo && new Date(a + 'T00:00:00') > hoje);
+  if (!t) return null;
+  const x = new Date(t[1] + 'T00:00:00');
+  const fmt = x.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  return alvo === 1
+    ? { quando: x, tipo: 'breve', curto: '📺 Em breve', txt: `📺 Ainda vai estrear: a série estreia em ${fmt}.` }
+    : { quando: x, tipo: 'breve', curto: `📺 ${alvo}ª temp. em breve`, txt: `📺 Ainda vai estrear: a ${alvo}ª temporada estreia em ${fmt}.` };
+}
 function chegandoAgora(it) {
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const mesIni = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
@@ -998,8 +1022,7 @@ function chegandoAgora(it) {
   }
   if (it.media === 'streaming') {
     // Só conta a estreia da temporada que você vai assistir: a "Temporada atual (informada)" no Notion, ou a 1ª nas demais listas.
-    const inf = (it.fields || []).find(([k]) => /temporada atual/i.test(k))?.[1] || (it.synopsis || '').match(/^\s*(\d+)\s*[ªºa]?\s*temporada/i)?.[1];
-    const alvo = parseInt(inf, 10) || 1;
+    const alvo = temporadaAlvo(it);
     const t = (it.tmdb?.estreias || []).filter(([n, a]) => { const x = d(a); return n === alvo && x <= hoje && x >= mesIni; }).pop();
     if (!t) return null;
     const x = d(t[1]);
@@ -1021,7 +1044,7 @@ function cardHTML(it, extra = '') {
     </span>
     ${sub ? `<span class="sub">${esc(sub)}</span>` : ''}
     <span class="where">${esc(it.lists.join(' · '))}</span>
-    <span class="tags">${(l => l ? `<span class="tag lanc-tag ${l.tipo}">${l.curto}</span>` : '')(lancamento(it) || (c => c && { tipo: 'cartaz', curto: c.curto })(chegandoAgora(it)))}${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
+    <span class="tags">${(l => l ? `<span class="tag lanc-tag ${l.tipo}">${l.curto}</span>` : '')(lancamento(it) || (c => c && { tipo: 'cartaz', curto: c.curto })(chegandoAgora(it)) || emBreve(it))}${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
     ${extra}
   </button>`;
 }
@@ -1029,9 +1052,9 @@ function cardHTML(it, extra = '') {
 let LIMIT = 60;
 function renderResults() {
   const list = filtered();
-  const sorted = list.slice().sort((a, b) => (S.chegando ? (chegandoAgora(b)?.quando || 0) - (chegandoAgora(a)?.quando || 0) : 0) || (S.premios ? (nVitorias(b) - nVitorias(a)) * 100 + nPremios(b) - nPremios(a) : 0) || (S.recent ? (Date.parse(b.addedAt) || 0) - (Date.parse(a.addedAt) || 0) : 0) || (b.genres.filter(g => S.genres.includes(g)).length - a.genres.filter(g => S.genres.includes(g)).length) || a.title.localeCompare(b.title, 'pt'));
+  const sorted = list.slice().sort((a, b) => (S.embreve ? (emBreve(a)?.quando || 9e15) - (emBreve(b)?.quando || 9e15) : 0) || (S.chegando ? (chegandoAgora(b)?.quando || 0) - (chegandoAgora(a)?.quando || 0) : 0) || (S.premios ? (nVitorias(b) - nVitorias(a)) * 100 + nPremios(b) - nPremios(a) : 0) || (S.recent ? (Date.parse(b.addedAt) || 0) - (Date.parse(a.addedAt) || 0) : 0) || (b.genres.filter(g => S.genres.includes(g)).length - a.genres.filter(g => S.genres.includes(g)).length) || a.title.localeCompare(b.title, 'pt'));
   const label = S.media === 'all' ? 'opções' : { filmes: 'filmes', streaming: 'séries', leitura: 'leituras', games: 'jogos' }[S.media];
-  $('#count').innerHTML = `<b>${list.length}</b> ${label}${S.recent ? ` recém-adicionad${label === 'opções' || label === 'séries' || label === 'leituras' ? 'as' : 'os'} <span class="muted">(últimos ${RECENT_DAYS} dias)</span>` : ''}${S.premios ? ` indicad${label === 'opções' || label === 'séries' || label === 'leituras' ? 'as' : 'os'} a prêmios <span class="muted">(até o Oscar)</span>` : ''}${S.chegando ? ` chegando agora <span class="muted">(nos cinemas ou estreias de ${new Date().toLocaleDateString('pt-BR', { month: 'long' })})</span>` : ''}${S.person ? ` com <span class="pessoa-alvo">${esc(S.person)}</span> <button class="link" id="person-clear" title="Tirar o filtro de pessoa">✕ limpar</button>` : ''}${S.genres.length ? ' em ' + S.genres.map(esc).join(' + ') : ''}`;
+  $('#count').innerHTML = `<b>${list.length}</b> ${label}${S.recent ? ` recém-adicionad${label === 'opções' || label === 'séries' || label === 'leituras' ? 'as' : 'os'} <span class="muted">(últimos ${RECENT_DAYS} dias)</span>` : ''}${S.premios ? ` indicad${label === 'opções' || label === 'séries' || label === 'leituras' ? 'as' : 'os'} a prêmios <span class="muted">(até o Oscar)</span>` : ''}${S.chegando ? ` chegando agora <span class="muted">(nos cinemas ou estreias de ${new Date().toLocaleDateString('pt-BR', { month: 'long' })})</span>` : ''}${S.embreve ? ` em breve <span class="muted">(pela data de estreia)</span>` : ''}${S.person ? ` com <span class="pessoa-alvo">${esc(S.person)}</span> <button class="link" id="person-clear" title="Tirar o filtro de pessoa">✕ limpar</button>` : ''}${S.genres.length ? ' em ' + S.genres.map(esc).join(' + ') : ''}`;
   const pc = $('#person-clear'); if (pc) pc.onclick = () => { S.person = ''; renderAll(); };
   $('#surprise').disabled = !list.length;
   const loading = SOURCES.some(s => (S.status[s.key] || {}).state === 'loading') && !allItems().length;
@@ -1041,7 +1064,7 @@ function renderResults() {
       `<div class="empty"><p>Nada com essa combinação.</p><button class="btn ghost" id="clear">Limpar filtros</button></div>`;
   $('#more').hidden = sorted.length <= LIMIT;
   $('#more').textContent = `Mostrar mais ${Math.min(60, sorted.length - LIMIT)} de ${sorted.length - LIMIT} restantes`;
-  const clear = $('#clear'); if (clear) clear.onclick = () => { S.genres = []; S.where = ''; S.q = ''; S.person = ''; S.recent = false; S.premios = false; S.chegando = false; $('#q').value = ''; savePrefs(); renderAll(); };
+  const clear = $('#clear'); if (clear) clear.onclick = () => { S.genres = []; S.where = ''; S.q = ''; S.person = ''; S.recent = false; S.premios = false; S.chegando = false; S.embreve = false; $('#q').value = ''; savePrefs(); renderAll(); };
 }
 
 
@@ -1100,7 +1123,7 @@ function renderDetail() {
       ${fresh.original ? `<p class="orig">${esc(fresh.original)}</p>` : ''}
       <div class="tags">${fresh.genres.map(g => `<button class="tag act" data-genre-pick="${esc(g)}" title="Filtrar por ${esc(g)}">${esc(g)}</button>`).join('')}</div>
     </div>
-    ${(l => l ? `<p class="lanc ${l.tipo}">${esc(l.txt)}</p>` : '')(lancamento(fresh) || (c => c && { tipo: 'cartaz', txt: c.txt })(chegandoAgora(fresh)))}
+    ${(l => l ? `<p class="lanc ${l.tipo}">${esc(l.txt)}</p>` : '')(lancamento(fresh) || (c => c && { tipo: 'cartaz', txt: c.txt })(chegandoAgora(fresh)) || emBreve(fresh))}
     ${duplo(fresh) || (fresh.synopsis ? `<p class="d-syn">${esc(fresh.synopsis)}</p>`
       : fresh.extSummary ? `<div class="d-syn ext">${fresh.extSummary.text.split('\n').filter(Boolean).slice(0, 6).map(p => `<p>${esc(p)}</p>`).join('')}<p class="attr">Resumo: ${esc(fresh.extSummary.source)}${fresh.extSummary.traduzido ? ' · traduzido para o português' : fresh.extSummary.lang === 'en' ? ' (em inglês)' : ''}</p></div>` : '')}
     <dl class="facts">
@@ -1378,7 +1401,8 @@ function bind() {
   $('#genres').addEventListener('click', e => {
     if (e.target.closest('[data-recent]')) { S.recent = !S.recent; LIMIT = 60; renderAll(); return; }
     if (e.target.closest('[data-premios]')) { S.premios = !S.premios; LIMIT = 60; renderAll(); return; }
-    if (e.target.closest('[data-chegando]')) { S.chegando = !S.chegando; LIMIT = 60; renderAll(); return; }
+    if (e.target.closest('[data-chegando]')) { S.chegando = !S.chegando; if (S.chegando) S.embreve = false; LIMIT = 60; renderAll(); return; }
+    if (e.target.closest('[data-embreve]')) { S.embreve = !S.embreve; if (S.embreve) S.chegando = false; LIMIT = 60; renderAll(); return; }
     const b = e.target.closest('[data-genre]'); if (!b) return;
     const g = b.dataset.genre; LIMIT = 60;
     if (!g) S.genres = [];
