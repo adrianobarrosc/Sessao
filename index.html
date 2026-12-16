@@ -1018,7 +1018,7 @@ function cardHTML(it, extra = '') {
     </span>
     ${sub ? `<span class="sub">${esc(sub)}</span>` : ''}
     <span class="where">${esc(it.lists.join(' · '))}</span>
-    <span class="tags">${(l => l ? `<span class="tag lanc-tag ${l.tipo}">${l.curto}</span>` : '')(lancamento(it) || (it.media === 'streaming' && (c => c && { tipo: 'cartaz', curto: c.curto })(chegandoAgora(it))))}${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
+    <span class="tags">${(l => l ? `<span class="tag lanc-tag ${l.tipo}">${l.curto}</span>` : '')(lancamento(it) || (c => c && { tipo: 'cartaz', curto: c.curto })(chegandoAgora(it)))}${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
     ${extra}
   </button>`;
 }
@@ -1097,7 +1097,7 @@ function renderDetail() {
       ${fresh.original ? `<p class="orig">${esc(fresh.original)}</p>` : ''}
       <div class="tags">${fresh.genres.map(g => `<button class="tag act" data-genre-pick="${esc(g)}" title="Filtrar por ${esc(g)}">${esc(g)}</button>`).join('')}</div>
     </div>
-    ${(l => l ? `<p class="lanc ${l.tipo}">${esc(l.txt)}</p>` : '')(lancamento(fresh) || (fresh.media === 'streaming' && (c => c && { tipo: 'cartaz', txt: c.txt })(chegandoAgora(fresh))))}
+    ${(l => l ? `<p class="lanc ${l.tipo}">${esc(l.txt)}</p>` : '')(lancamento(fresh) || (c => c && { tipo: 'cartaz', txt: c.txt })(chegandoAgora(fresh)))}
     ${duplo(fresh) || (fresh.synopsis ? `<p class="d-syn">${esc(fresh.synopsis)}</p>`
       : fresh.extSummary ? `<div class="d-syn ext">${fresh.extSummary.text.split('\n').filter(Boolean).slice(0, 6).map(p => `<p>${esc(p)}</p>`).join('')}<p class="attr">Resumo: ${esc(fresh.extSummary.source)}${fresh.extSummary.traduzido ? ' · traduzido para o português' : fresh.extSummary.lang === 'en' ? ' (em inglês)' : ''}</p></div>` : '')}
     <dl class="facts">
