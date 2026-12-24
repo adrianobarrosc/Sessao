@@ -172,6 +172,13 @@ h1 { font: 800 clamp(30px, 6vw, 64px)/.95 var(--display); overflow-wrap: anywher
 .provs { display: flex; flex-wrap: wrap; gap: 8px; }
 .prov { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 5px 12px 5px 5px; font-size: 14px; font-weight: 500; }
 .prov img { width: 28px; height: 28px; border-radius: 6px; display: block; }
+a.prov { color: inherit; text-decoration: none; }
+a.prov:hover { border-color: var(--accent); }
+.prov .ext { opacity: .5; font-size: 12px; }
+.assino { display: grid; gap: 8px; }
+.assino-btn { display: inline-flex; align-items: center; gap: 8px; background: #16a34a; color: #fff; border: 0; font-weight: 700; text-decoration: none; }
+.assino-btn img { border-radius: 5px; }
+.tag.assino-tag { background: color-mix(in srgb, #16a34a 22%, transparent); border-color: color-mix(in srgb, #16a34a 55%, transparent); font-weight: 700; }
 .attr { font-size: 11.5px; color: var(--muted); margin: 0; max-width: 60ch; }
 .attr a { color: var(--accent); }
 
@@ -946,6 +953,54 @@ const IMG = 'https://image.tmdb.org/t/p/';
 const coverUrl = (it, size = 'w342') => it.tmdb?.poster ? IMG + size + encodeURI(it.tmdb.poster) : (it.visual?.cover ? (size === 'w780' ? it.visual.cover.replace('t_cover_big', 't_720p') : it.visual.cover) : '');
 const posterStyle = (it, size = 'w342') => coverUrl(it, size) ? ` style="--poster: url('${coverUrl(it, size).replace(/'/g, '%27')}')"` : '';
 
+/* ---------- acesso rápido aos serviços oficiais ---------- */
+// Serviços que você assina (as plataformas das suas listas no Notion). Para mudar, edite esta lista.
+const ASSINO = ['netflix', 'prime', 'hbomax', 'disney', 'globoplay', 'apple', 'paramount'];
+const SERVICOS = {
+  netflix:   { nome: 'Netflix',      busca: q => `https://www.netflix.com/search?q=${q}` },
+  prime:     { nome: 'Prime Video',  busca: q => `https://www.primevideo.com/search?phrase=${q}` },
+  hbomax:    { nome: 'HBO Max',      busca: null },
+  disney:    { nome: 'Disney+',      busca: null },
+  globoplay: { nome: 'Globoplay',    busca: q => `https://globoplay.globo.com/busca/?q=${q}` },
+  apple:     { nome: 'Apple TV',     busca: q => `https://tv.apple.com/br/search?term=${q}` },
+  paramount: { nome: 'Paramount+',   busca: null },
+  mubi:      { nome: 'MUBI',         busca: q => `https://mubi.com/pt/br/search/films?query=${q}` },
+  crunchy:   { nome: 'Crunchyroll',  busca: q => `https://www.crunchyroll.com/pt-br/search?q=${q}` },
+};
+function servicoDe(nome) {
+  const n = nome.toLowerCase();
+  if (n.startsWith('netflix')) return 'netflix';
+  if (n.startsWith('hbo max')) return 'hbomax';
+  if (n.startsWith('paramount')) return 'paramount';
+  if (n.startsWith('apple tv') && !n.includes('store') && !n.includes('channel')) return 'apple';
+  if (n === 'apple tv amazon channel') return 'apple';
+  if (n.startsWith('disney')) return 'disney';
+  if (n.startsWith('globoplay')) return 'globoplay';
+  if (n.startsWith('mubi')) return 'mubi';
+  if (n.startsWith('crunchyroll')) return 'crunchy';
+  if (n.startsWith('amazon prime video')) return 'prime';
+  return null;
+}
+function linkProvedor(it, nome) {
+  const q = encodeURIComponent((it.title || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim());
+  const n = nome.toLowerCase();
+  const sv = servicoDe(nome);
+  if (sv && SERVICOS[sv].busca) return SERVICOS[sv].busca(q);
+  if (n === 'apple tv store') return SERVICOS.apple.busca(q);
+  if (n === 'amazon video' || n.includes('amazon channel')) return SERVICOS.prime.busca(q);
+  return `https://www.justwatch.com/br/busca?q=${q}`; // a JustWatch leva ao título no serviço
+}
+// Serviços que você assina onde o título está incluído agora (assinatura, sem aluguel).
+function naAssinatura(it) {
+  if (it.media !== 'filmes' && it.media !== 'streaming') return [];
+  const w = it.tmdb?.watch || {};
+  const vistos = new Set(), out = [];
+  for (const p of (w.flatrate || [])) {
+    const sv = servicoDe(p.name) || (/amazon channel$/i.test(p.name) ? null : null);
+    if (sv && ASSINO.includes(sv) && !vistos.has(sv)) { vistos.add(sv); out.push({ sv, nome: SERVICOS[sv].nome, url: linkProvedor(it, p.name), logo: p.logo }); }
+  }
+  return out;
+}
 function watchHTML(it) {
   if (it.media !== 'filmes' && it.media !== 'streaming') return '';
   const q = encodeURIComponent((it.original || it.title).replace(/\([^)]*\)/g, '').trim());
@@ -955,12 +1010,14 @@ function watchHTML(it) {
     <p class="muted">Ainda sem dados do TMDB para este título.</p>
     <a class="btn ghost" href="${search}" target="_blank" rel="noopener">Procurar no TMDB ↗</a></section>`;
   const groups = [['Assinatura', w.flatrate], ['Grátis', w.free], ['Grátis com anúncios', w.ads], ['Aluguel', w.rent], ['Compra', w.buy]].filter(([, l]) => l && l.length);
-  const prov = l => l.map(p => `<span class="prov">${p.logo ? `<img src="${IMG}w92${encodeURI(p.logo)}" alt="" width="28" height="28" loading="lazy">` : ''}${esc(p.name)}</span>`).join('');
+  const prov = l => l.map(p => `<a class="prov" href="${esc(linkProvedor(it, p.name))}" target="_blank" rel="noopener" title="Abrir ${esc(p.name)}">${p.logo ? `<img src="${IMG}w92${encodeURI(p.logo)}" alt="" width="28" height="28" loading="lazy">` : ''}${esc(p.name)} <span class="ext">↗</span></a>`).join('');
+  const minhas = naAssinatura(it);
   return `<section class="watch"><h3>Onde assistir no Brasil</h3>
+    ${minhas.length ? `<div class="assino"><span class="wl">▶ Assistir agora na sua assinatura</span><div class="provs">${minhas.map(m => `<a class="btn assino-btn" href="${esc(m.url)}" target="_blank" rel="noopener">${m.logo ? `<img src="${IMG}w92${encodeURI(m.logo)}" alt="" width="24" height="24" loading="lazy">` : ''}Abrir na ${esc(m.nome)} ↗</a>`).join('')}</div></div>` : ''}
     ${groups.length ? groups.map(([g, l]) => `<div class="wg"><span class="wl">${g}</span><div class="provs">${prov(l)}</div></div>`).join('')
       : '<p class="muted">Este título não está disponível em streaming, aluguel ou compra no Brasil agora.</p>'}
     <a class="btn ghost" href="${esc(w.link)}" target="_blank" rel="noopener">Ver no TMDB ↗</a>
-    <p class="attr">Onde assistir: dados da JustWatch via TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p></section>`;
+    <p class="attr">Os botões abrem a busca do título no serviço (ou na JustWatch, quando o serviço não tem busca aberta). Onde assistir: dados da JustWatch via TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p></section>`;
 }
 /* ---------- estreias: ainda vai estrear / acabou de estrear (filmes) ---------- */
 const JANELA_ESTREIA = 30; // dias em que um filme conta como "acabou de estrear"
@@ -1044,7 +1101,7 @@ function cardHTML(it, extra = '') {
     </span>
     ${sub ? `<span class="sub">${esc(sub)}</span>` : ''}
     <span class="where">${esc(it.lists.join(' · '))}</span>
-    <span class="tags">${(l => l ? `<span class="tag lanc-tag ${l.tipo}">${l.curto}</span>` : '')(lancamento(it) || (c => c && { tipo: 'cartaz', curto: c.curto })(chegandoAgora(it)) || emBreve(it))}${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
+    <span class="tags">${(m => m.length && it.media === 'filmes' ? `<span class="tag assino-tag" title="Incluído na sua assinatura: ${esc(m.map(x => x.nome).join(', '))}">▶ ${esc(m[0].nome)}${m.length > 1 ? ' +' + (m.length - 1) : ''}</span>` : '')(naAssinatura(it))}${(l => l ? `<span class="tag lanc-tag ${l.tipo}">${l.curto}</span>` : '')(lancamento(it) || (c => c && { tipo: 'cartaz', curto: c.curto })(chegandoAgora(it)) || emBreve(it))}${it.genres.slice(0, 3).map(g => `<span class="tag ${S.genres.includes(g) ? 'hit' : ''}">${esc(g)}</span>`).join('')}</span>
     ${extra}
   </button>`;
 }
